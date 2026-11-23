@@ -52,7 +52,8 @@ class ElectronEnv extends Env {
     for (const s of this.sessions || []) await ELX.cdp.send('Target.detachFromTarget', { sessionId: s }).catch(() => {});
     await this.stopServer();
     try { fs.chmodSync(this.paper, 0o755); } catch (e) { /* gone */ }
-    fs.rmSync(this.dir, { recursive: true, force: true });
+    // (a LaTeX run of the stopped server may still be writing into its cache)
+    fs.rmSync(this.dir, { recursive: true, force: true, maxRetries: 8, retryDelay: 150 });
   }
 }
 
@@ -60,7 +61,7 @@ async function main() {
   if (!ELECTRON || !fs.existsSync(ELECTRON)) { console.log('SKIP: no Electron in shell/node_modules (npm install there)'); return; }
   const home = fs.mkdtempSync(path.join(os.tmpdir(), 'pe-electron-'));
   const dport = await freePort();
-  const proc = spawn(ELECTRON, [path.join(ROOT, 'shell'), '--test-window', `--remote-debugging-port=${dport}`], {
+  const proc = spawn(ELECTRON, [path.join(ROOT, 'shell'), '--test-window', '--mute-audio', `--remote-debugging-port=${dport}`], {
     stdio: ['ignore', 'ignore', 'pipe'], env: { ...process.env, XDG_CONFIG_HOME: path.join(home, 'config') } });
   let log = '';
   proc.stderr.on('data', (d) => { log += d; });

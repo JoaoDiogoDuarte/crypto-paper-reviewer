@@ -12,6 +12,20 @@
   const THM_ENVS = new Set(['theorem', 'lemma', 'corollary', 'definition', 'proposition']);
   const VERBATIM_ENVS = new Set(['lstlisting', 'verbatim', 'tikzpicture', 'games', 'algorithmic',
     'tabular', 'tabular*', 'tabularx']);
+  // Environments the page draws as prose (their text editable in place).  Any
+  // other environment is one token, typeset by LaTeX as a picture, so an
+  // environment the page does not know is shown as the PDF shows it.
+  const PROSE_ENVS = new Set(['document', 'itemize', 'enumerate', 'description', 'center', 'flushleft', 'flushright',
+    'quote', 'quotation', 'verse', 'proof', 'abstract', 'sloppypar', 'otherlanguage', 'otherlanguage*',
+    // theorem-like names a class may define without \newtheorem in the preamble
+    'theorem', 'lemma', 'corollary', 'proposition', 'definition', 'remark', 'example', 'claim', 'note', 'notation',
+    'observation', 'conjecture', 'fact', 'assumption', 'construction', 'problem', 'exercise', 'solution', 'case',
+    'property', 'question', 'hypothesis', 'thm', 'lem', 'cor', 'prop', 'defn', 'restatable',
+    // class and package environments around prose
+    'multicols', 'appendices', 'subappendices', 'acks', 'acknowledgments', 'acknowledgements', 'keywords',
+    'IEEEkeywords', 'textabstract', 'compactitem', 'compactenum', 'compactdesc', 'inparaenum',
+    'tiny', 'scriptsize', 'footnotesize', 'small', 'normalsize', 'large', 'Large', 'LARGE', 'huge', 'Huge']);
+  const ENV_ARGS = { multicols: 1, 'multicols*': 1, restatable: 2, 'restatable*': 2, otherlanguage: 1, 'otherlanguage*': 1 };
   const FMT_CMDS = new Set(['emph', 'textbf', 'textit', 'paragraph']);
   const TEXT_ESCAPES = '%&_#${}';
   // TeX accent commands accept either a braced argument (\\~{a}) or a single
@@ -115,7 +129,17 @@
               i = k; continue;
             }
             const env = s.slice(k + 1, ge - 1);
-            if (name === 'begin' && (MATH_ENVS.has(env) || VERBATIM_ENVS.has(env))) {
+            const whole = MATH_ENVS.has(env) || VERBATIM_ENVS.has(env);
+            // an environment of neither kind ending outside this text (it
+            // spans a blank line) stays as its \begin and \end
+            const base = env.replace(/\*$/, '');     // theorem*, itemize*: as theorem, itemize
+            if (name === 'begin' && !whole && !PROSE_ENVS.has(base) && !THM_ENVS.has(env) && !THM_ENVS.has(base)
+                && envEnd(s, i, env) >= 0) {
+              const end = envEnd(s, i, env);
+              push({ t: 'cmd', name: 'verbatim', env, s: s.slice(i, end) });
+              i = end; continue;
+            }
+            if (name === 'begin' && whole) {
               const ee = envEnd(s, i, env);
               const end = ee < 0 ? s.length : ee;
               push(MATH_ENVS.has(env) ? { t: 'math', display: true, s: s.slice(i, end) }
@@ -126,6 +150,13 @@
             if (name === 'begin' && s[end] === '[') {
               const oe = groupEnd(s, end);
               if (oe > 0) { opt = s.slice(end + 1, oe - 1); end = oe; }
+            }
+            // the arguments of a prose environment (\begin{multicols}{2}) are
+            // part of its \begin, not text
+            for (let n = name === 'begin' ? ENV_ARGS[env] || 0 : 0; n > 0 && /^\s*\{/.test(s.slice(end, end + 40)); n--) {
+              const ae = groupEnd(s, s.indexOf('{', end));
+              if (ae < 0) break;
+              end = ae;
             }
             push({ t: 'env', mode: name, env, opt, s: s.slice(i, end) });
             i = end; continue;
@@ -389,12 +420,6 @@
   const MISSPELT_RE = new RegExp('(?:^|(?<=[^A-Za-z]))(' +
     [...Object.keys(MISSPELT), ...Object.keys(MISSPELT_BARE)].sort((a, b) => b.length - a.length)
       .map((f) => f.replace(/\./g, '\\.').replace(/ /g, '\\s+')).join('|') + ')(?![A-Za-z.])', 'gi');
-  // environments whose text is prose: anything else (tabulars, pictures,
-  // algorithms) is left as it is
-  const PROSE_ENVS = new Set(['itemize', 'enumerate', 'description', 'quote', 'quotation', 'center', 'flushleft',
-    'flushright', 'proof', 'abstract', 'remark', 'example', 'claim', 'note', 'notation', 'observation', 'conjecture',
-    'fact', 'assumption', 'construction', 'minipage']);
-
   // The text with everything that is not prose masked: N for a command,
   // formula, comment or anything inside a non-prose environment (no split
   // there), S at the start of a command that can start a sentence (\Cref,
@@ -905,7 +930,7 @@
   }
 
   const api = { tokenize, serializeTokens, segment, serializeSegments, splitCode, documentPieces,
-    decodeText, encodeText, houseRules, splitSentences, misspeltAbbreviations, proseMask, headingParts, captionParts, typeset, setCodeEnvs, parseGames, parseGameLine, gameLineSrc, gameLayout, writeGameLayout, parseTabulars, tabularBody, groupEnd, envEnd, inComment, THM_ENVS, MATH_ENVS };
+    decodeText, encodeText, houseRules, splitSentences, misspeltAbbreviations, proseMask, headingParts, captionParts, typeset, setCodeEnvs, parseGames, parseGameLine, gameLineSrc, gameLayout, writeGameLayout, parseTabulars, tabularBody, groupEnd, envEnd, inComment, THM_ENVS, MATH_ENVS, PROSE_ENVS };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.LatexDoc = api;
 })(this);

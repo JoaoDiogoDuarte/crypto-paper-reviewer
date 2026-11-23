@@ -1116,7 +1116,8 @@ def build_figures(log):
             # \pagestyle to an error, so call it directly
             doc.extend([r'\ps@empty', r'\makeatother', r'\begin{document}',
                         r'\makeatletter\@ifpackageloaded{lineno}{\nolinenumbers}{}\makeatother',
-                        r'\setlength{\pefloatcolumnwidth}{\columnwidth}', r'\onecolumn'])
+                        r'\setlength{\pefloatcolumnwidth}{\columnwidth}', r'\onecolumn',
+                        r'\typeout{PE-EM=\the\fontdimen6\font}'])
             for src in todo:
                 kind = re.match(r'\\begin\{(figure\*?|table\*?)\}', src).group(1)
                 body = src[src.index('}') + 1:src.rindex('\\end{')]
@@ -1144,6 +1145,14 @@ def build_figures(log):
         if r.returncode != 0 or not os.path.exists(os.path.join(tmp, 'figs.pdf')):
             log('figures: ' + tex_error(r))
             return
+        # the text's em in pt: the page shows the pictures at the size of its text
+        try:
+            with open(os.path.join(tmp, 'figs.log'), encoding='utf-8', errors='replace') as f:
+                em = re.search(r'PE-EM=([\d.]+)pt', f.read())
+            if em and float(em.group(1)) > 0:
+                put_em(float(em.group(1)))
+        except OSError:
+            pass
         crop = subprocess.run(['pdfcrop', '--margins', '6', 'figs.pdf', 'crop.pdf'], cwd=tmp,
                               capture_output=True, timeout=300)
         pdf = os.path.join(tmp, 'crop.pdf')
@@ -1258,7 +1267,9 @@ def latexindent(text):
 # the paper's preamble, one tight page each, and shown as a picture the size
 # of the text around it.  The page asks for them (/api/snippets); the cache
 # keeps the picture and its size by the source, the preamble and the numbers
-# of the labels it references.
+# of the labels it references.  An environment the page does not draw (an
+# algorithm, a tcolorbox) comes as a block: its source starts with the line
+# %pe-block, and it is set in a box as wide as the text, as on the page.
 
 SNIP_PENDING = {}            # key -> source, waiting for the builder
 SNIP_LOCK = threading.Lock()
@@ -1314,6 +1325,22 @@ def snippets_lookup(srcs):
     return out, queued
 
 
+def put_em(em):
+    """Keep the em of the paper's text, in pt, for sizing pictures on the page."""
+    tmp = os.path.join(CACHE, 'em.json.tmp')
+    with open(tmp, 'w', encoding='utf-8') as f:
+        json.dump({'em': em}, f)
+    os.replace(tmp, os.path.join(CACHE, 'em.json'))
+
+
+def text_em():
+    try:
+        with open(os.path.join(CACHE, 'em.json'), encoding='utf-8') as f:
+            return json.load(f).get('em')
+    except (OSError, ValueError, TypeError):
+        return None
+
+
 def build_snippets(log):
     """Typeset the waiting snippets; the number settled (drawn, blank or failed)."""
     with SNIP_LOCK:
@@ -1350,6 +1377,8 @@ def build_snippets(log):
             spans = []
             for _, src in todo:
                 first = sum(x.count('\n') + 1 for x in doc) + 1
+                if src.startswith('%pe-block\n'):
+                    src = '\\begin{minipage}{\\linewidth}\n' + src + '\n\\end{minipage}'
                 doc.append('\\begin{preview}\\sbox\\pesnipbox{%\n' + src + '%\n}\\typeout{PE-SIZE=\\the\\ht\\pesnipbox+'
                            '\\the\\dp\\pesnipbox x\\the\\wd\\pesnipbox}\\usebox\\pesnipbox\\end{preview}')
                 spans.append((first, first + src.count('\n') + 2))
@@ -1388,6 +1417,7 @@ def build_snippets(log):
             return done
         em = re.search(r'PE-EM=([\d.]+)pt', tex_log)
         em = float(em.group(1)) if em else 10.0
+        put_em(em)
         sizes = {n: tuple(float(x) for x in m) for n, m in enumerate(
             re.findall(r'PE-SIZE=(-?[\d.]+)pt\+(-?[\d.]+)ptx(-?[\d.]+)pt', tex_log), 1)}
         pdf = os.path.join(tmp, 'snips.pdf')
@@ -1565,7 +1595,7 @@ def doc_payload():
     return {'pages': pages, 'pdftext': [] if pages else pdf_page_texts(), 'docclass': docclass(),
             'main': MAIN, 'path': os.path.join(PAPER, MAIN), 'root': source_root(), 'mains': find_mains(PAPER), 'resolve': input_map(), 'files': files, 'aux': BUILDER.aux, 'auxver': BUILDER.auxver,
             'macros': load_macros(), 'theorems': load_theorems(), 'cref': cref_config(), 'listings': all_listings(), 'listing_macros': sorted(listing_macros()), 'lst_languages': inline_lst_languages(), 'disk_files': source_files(), 'colors': paper_colors(), 'graphicx': uses_graphicx(), 'config': CONFIG,
-            'bib': load_bib(), 'figs': figs, 'build': BUILDER.state,
+            'bib': load_bib(), 'figs': figs, 'em': text_em(), 'build': BUILDER.state,
             'tts': {}}
 
 

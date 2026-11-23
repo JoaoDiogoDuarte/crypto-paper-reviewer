@@ -737,12 +737,51 @@ function renderPara(seg, ctx) {
   // italic theorem bodies: an open theorem environment carries over
   if (ctx.env.length && L.THM_ENVS.has(ctx.env[ctx.env.length - 1])) p.classList.add('thm');
   renderTokens(toks, p, ctx);
+  hangItems(p);
   quietLeadingBreaks(p);
   if (toks.some((t) => t.t === 'env' && t.mode === 'begin' && L.THM_ENVS.has(t.env))) p.classList.add('thm');
   const visible = [...p.childNodes].some((n) => n.nodeType === 3 ? n.data.trim() : !(n.classList.contains('hidden') || n.classList.contains('nl')));
   if (!visible) { p.classList.add('quiet'); p.contentEditable = 'false'; }
   seg.edit = p;
   return wrapSeg(seg, p);
+}
+
+// Each list item is a block of its own, its marker hanging in the margin
+// and its wrapped lines under its text, as LaTeX sets it: the \item chip
+// and what follows it, up to the next item or the end of the list, go into
+// a span (a span adds nothing to the source).
+function hangItems(p) {
+  // again after an edit (a list inserted or pasted): the items are regrouped,
+  // the caret stays where it was (its text nodes only move)
+  // (a position between children is kept as the child after it: the
+  // children's indices change)
+  const sel = getSelection();
+  const mark = (node, off) => node.nodeType === 3 ? { node, off } : { before: node.childNodes[off] || null, end: node };
+  const keep = sel.rangeCount && p.contains(sel.anchorNode) ? [mark(sel.anchorNode, sel.anchorOffset), mark(sel.focusNode, sel.focusOffset)] : null;
+  for (const old of p.querySelectorAll(':scope > .li')) old.replaceWith(...old.childNodes);
+  let li = null;
+  for (const n of [...p.childNodes]) {
+    const chipOf = (cls) => n.nodeType === 1 && n.classList.contains('chip') && n.classList.contains(cls);
+    if (chipOf('item')) {
+      li = el('span', 'li');
+      li.style.setProperty('--depth', n.dataset.depth || 1);
+      const mark = n.querySelector('.itemmark');
+      // the block indents by depth; the space after \item in the source separates
+      if (mark) mark.textContent = mark.textContent.replace(/^\u00a0+/, '').replace(/ $/, '');
+      p.insertBefore(li, n);
+      li.append(n);
+    } else if (chipOf('listend')) li = null;
+    else if (li) li.append(n);
+  }
+  if (keep) {
+    const at = (k) => {
+      if (k.node) return k.node.isConnected ? [k.node, Math.min(k.off, k.node.data.length)] : null;
+      if (k.before && k.before.isConnected) return [k.before.parentNode, [...k.before.parentNode.childNodes].indexOf(k.before)];
+      return k.end.isConnected ? [k.end, k.end.childNodes.length] : null;
+    };
+    const a = at(keep[0]), f = at(keep[1]);
+    if (a && f) sel.setBaseAndExtent(a[0], a[1], f[0], f[1]);
+  }
 }
 
 // A quote or quotation environment is a block of its own, shown as a block
@@ -755,6 +794,7 @@ function renderQuote(seg, ctx) {
   // italic theorem bodies: an open theorem environment carries over
   if (ctx.env.length && L.THM_ENVS.has(ctx.env[ctx.env.length - 1])) q.classList.add('thm');
   renderTokens(L.tokenize(seg.src), q, ctx);
+  hangItems(q);
   const visible = [...q.childNodes].some((n) => n.nodeType === 3 ? n.data.trim() : !(n.classList.contains('hidden') || n.classList.contains('nl')));
   if (!visible) { q.classList.add('quiet'); q.contentEditable = 'false'; }
   seg.edit = q;
@@ -1253,12 +1293,23 @@ function previewTabular(src) {
   return container;
 }
 
+// A float's picture (cut from the PDF at 200 dpi) at the size it has on the
+// paper, in em of the text around it, as snippets are; wider than the page,
+// it shrinks to fit.
+const FIG_DPI = 200;
+function figImg(url, alt) {
+  const img = el('img');
+  img.src = url; img.alt = alt;
+  const size = () => { if (DOC.em > 0 && img.naturalWidth) img.style.width = (img.naturalWidth * 72 / FIG_DPI / DOC.em).toFixed(3) + 'em'; };
+  if (img.complete) size(); else img.addEventListener('load', size, { once: true });
+  return img;
+}
 function renderFloat(seg) {
   const box = el('div');
   seg.wide = /^\s*\\begin\{(figure|table)\*\}/.test(seg.src);
   if (seg.kind === 'figure') {
     const url = DOC.figs[seg.src];
-    if (url) { const img = el('img'); img.src = url; img.alt = 'Figure'; box.append(img); }
+    if (url) box.append(figImg(url, 'Figure'));
     else {
       // not cut yet (a new or changed figure): games can be shown from their source meanwhile
       const live = previewGames(seg.src);
@@ -1266,7 +1317,7 @@ function renderFloat(seg) {
       else box.append(el('div', 'small', '(figure image is being rendered, or the source changed; it appears after the next build)'));
     }
   } else if (DOC.figs[seg.src]) {
-    const img = el('img'); img.src = DOC.figs[seg.src]; img.alt = 'Table'; box.append(img);
+    box.append(figImg(DOC.figs[seg.src], 'Table'));
   } else {
     box.append(previewTabular(seg.src) || el('div', 'small', '(table preview is being rendered)'));
   }
@@ -1300,7 +1351,39 @@ function renderTokens(toks, parent, ctx) {
       if (toks[k].t !== 'nl' && toks[k].t !== 'comment') break;
     }
   });
-  for (const tok of toks) {
+  // settings made before a snippet in its environment (\renewcommand{\arraystretch},
+  // \setlength{\tabcolsep}, \small) are typeset with it, as LaTeX applies them
+  // (\def\x{…} and \setlength\x{…} come as several tokens: one chip)
+  let settings = '';
+  const outer = [];
+  // what a definition takes after its name: commands (\arraystretch{1.5},
+  // \let\a\b), #1 or =, and braces; up to the first braced argument
+  const takes = (t) => (t.t === 'cmd' && t.name !== 'verbatim' && !SETTING_CMDS.test(t.name) && !SETTING_SWITCHES.test(t.name))
+    || t.t === 'group' || (t.t === 'text' && /^[#\d=]+$/.test(t.s));
+  for (let i = 0; i < toks.length; i++) {
+    const tok = toks[i];
+    if (tok.t === 'env') {
+      if (tok.mode === 'begin') outer.push(settings);
+      else if (outer.length) settings = outer.pop();
+    } else if (tok.t === 'cmd' && SETTING_SWITCHES.test(tok.name)) settings += tok.s + '\n';
+    else if (tok.t === 'cmd' && SETTING_CMDS.test(tok.name)) {
+      // a definition prints nothing: hidden (the structure view shows it)
+      let src = tok.s;
+      if (!/\}$/.test(src) || /^\\(def|gdef|let)\b/.test(src)) {
+        while (i + 1 < toks.length && takes(toks[i + 1])) {
+          const n = toks[++i];
+          src += L.serializeTokens([n]);
+          if (n.t === 'group' || /\}$/.test(n.s || '')) break;
+        }
+      }
+      settings += src + '\n';
+      parent.append(chip('hidden setting', src));
+      continue;
+    }
+    if (tok.t === 'cmd' && tok.name === 'verbatim' && settings) {
+      parent.append(renderChip(tok, Object.assign(Object.create(ctx), { settings: (ctx.settings || '') + settings })));
+      continue;
+    }
     if (tok.t === 'text') {
       // TeX ligatures read as LaTeX prints them; the chip keeps the source
       for (const piece of tok.s.split(/(---|--|``|'')/)) {
@@ -1424,6 +1507,7 @@ function renderChip(tok, ctx) {
     const opt = /^\\item\s*\[([^\]]*)\]/.exec(tok.s);
     const mark = opt ? opt[1] : top.env === 'enumerate' ? top.n + '.' : '•';
     const c = chip('item', tok.s);
+    c.dataset.depth = Math.max(1, lists.length);
     c.append(el('span', 'itemmark', '\u00a0'.repeat(3 * Math.max(0, lists.length - 1)) + mark + ' '));
     if (opt) c.querySelector('.itemmark').style.fontWeight = 'bold';
     return c;
@@ -1457,13 +1541,15 @@ function renderChip(tok, ctx) {
     if (m) { const c = chip('uline', tok.s); renderTokens(L.tokenize(m[1]), c, ctx); return c; }
   }
   if (name === ',' || name === ' ' || name === ';' || name === '@') return chip('nl', tok.s, ' ');
+  // horizontal space in running text (\hfill between two minipages)
+  if (/^(hfill|hfil|hss|quad|qquad|enspace|hspace\*?)$/.test(name)) return chip('nl', tok.s, name === 'qquad' ? '\u2003\u2003' : '\u2003');
   if (name === 'dots' || name === 'ldots') return chip('nl', tok.s, '…');
-  if (name === 'verbatim' && /^tabular(?:\*|x)?$/.test(tok.env)) {
-    const c = chip('tabular-inline', tok.s);
-    c.append(previewTabular(tok.s) || el('code', '', tok.s));
-    return c;
-  }
-  if (name === 'verbatim' && tok.env === 'tikzpicture') return snippetChip(tok.s, ctx);
+  // an environment the page does not draw as prose is typeset by LaTeX;
+  // a tabular or picture is a box of its own, anything else a paragraph
+  if (name === 'verbatim' && tok.env === 'comment') return chip('hidden', tok.s);   // the comment package: prints nothing
+  // (a verbatim listing cannot be typeset inside the box the snippet is measured in)
+  if (name === 'verbatim' && /^(tabular[*x]?|tikzpicture|minipage|varwidth)$/.test(tok.env)) return snippetChip(tok.s, ctx);
+  if (name === 'verbatim' && !/^(lstlisting|verbatim)$/.test(tok.env)) return snippetChip(tok.s, ctx, true);
   if (name === 'verbatim') return chip('src', tok.s, '[' + tok.env + ']');
   // characters typed into the text are saved as these commands; show them as
   // the characters
@@ -1520,13 +1606,41 @@ const NO_SNIPPET = new Set(['input', 'include', 'includeonly', 'let', 'def', 'gd
 const NO_SNIPPET_RE = /^(new|renew|provide|Declare|make|set|add|use|pgf|tikz@)|@/;
 const SNIPPET_ASK = new Set();
 let snippetTimer = null;
-function snippetChip(src, ctx) {
+// Settings commands: they print nothing, they change how what follows is typeset.
+const SETTING_CMDS = /^((re|provide)?newcommand|def|gdef|let|setlength|addtolength|setcounter|newcolumntype|arrayrulecolor|rowcolors|tikzset|pgfplotsset|captionsetup|sisetup)$/;
+const SETTING_SWITCHES = /^(centering|raggedright|raggedleft|tiny|scriptsize|footnotesize|small|normalsize|large|Large|LARGE|huge|Huge)$/;
+// The chip keeps the source as it is in the file (saving writes it back);
+// LaTeX typesets the snippet: the settings before it, and for a block
+// (block = true) a paragraph the width of the text around it.
+function snippetChip(src, ctx, block = false) {
   const c = chip('src snippet', src, src.length > 40 ? src.slice(0, 38) + '…' : src);
   if ((ctx.env || []).includes('center')) c.classList.add('snippet-center');
-  const s = (DOC.snips || {})[src];
+  if (block) c.classList.add('snippet-block');
+  const key = (block ? '%pe-block\n' : '') + (ctx.settings || '') + src;
+  c.dataset.snip = key;
+  if (ctx.settings) c.dataset.settings = ctx.settings;     // for the drawer: an edit keeps them
+  const s = (DOC.snips || {})[key];
   if (s) paintSnippet(c, s);
-  else askSnippet(src);
+  else askSnippet(key);
   return c;
+}
+// A definition before snippets changed (or went): the snippets after it in
+// its paragraph are typeset again with the new one.
+function resettle(def, src) {
+  const old = def.dataset.src + '\n';
+  const block = def.closest('.para, [contenteditable=true]');
+  if (!block) return;
+  for (const c of block.querySelectorAll('.chip.snippet')) {
+    const s = c.dataset.settings || '';
+    if (!s.includes(old) || !(def.compareDocumentPosition(c) & Node.DOCUMENT_POSITION_FOLLOWING)) continue;
+    const settings = s.replace(old, src.trim() ? src.trim() + '\n' : '');
+    if (settings) c.dataset.settings = settings; else delete c.dataset.settings;
+    c.dataset.snip = (c.classList.contains('snippet-block') ? '%pe-block\n' : '') + settings + c.dataset.src;
+    c.classList.remove('drawn', 'blank');
+    c.textContent = c.dataset.src.length > 40 ? c.dataset.src.slice(0, 38) + '…' : c.dataset.src;
+    const known = (DOC.snips || {})[c.dataset.snip];
+    if (known) paintSnippet(c, known); else askSnippet(c.dataset.snip);
+  }
 }
 function paintSnippet(c, s) {
   if (s.state === 'ok') {
@@ -1539,6 +1653,10 @@ function paintSnippet(c, s) {
     c.append(img);
     c.classList.add('drawn');
     c.title = c.dataset.src;
+  } else if (s.state === 'blank') {
+    // LaTeX printed nothing (a setting, an empty box): nothing shows, as in the PDF
+    c.textContent = '';
+    c.classList.add('drawn', 'blank');
   } else if (s.state === 'error') c.title = 'LaTeX could not typeset this alone: ' + (s.err || '');
   else if (s.state === 'pending') c.title = 'Being typeset by LaTeX…';
 }
@@ -1561,14 +1679,14 @@ async function askSnippetsNow() {
 }
 function repaintSnippets(res) {
   for (const c of document.querySelectorAll('#doc .chip.snippet:not(.drawn)')) {
-    const s = res[c.dataset.src];
+    const s = res[c.dataset.snip];
     if (s) paintSnippet(c, s);
   }
 }
 // after the builder finished a batch: ask again for the ones still waiting
 function refreshSnippets() {
   const waiting = new Set();
-  for (const c of document.querySelectorAll('#doc .chip.snippet:not(.drawn)')) if (!(DOC.snips || {})[c.dataset.src]) waiting.add(c.dataset.src);
+  for (const c of document.querySelectorAll('#doc .chip.snippet:not(.drawn)')) if (!(DOC.snips || {})[c.dataset.snip]) waiting.add(c.dataset.snip);
   for (const src of waiting) askSnippet(src);
 }
 
@@ -1761,7 +1879,7 @@ function mathBody(src) {
 
 const KATEX_CACHE = new Map();   // source -> rendered HTML (cleared when the macros change)
 // LaTeX that KaTeX lacks but papers use in maths and macros
-const KATEX_SHIMS = { '\\ensuremath': '#1', '\\xspace': '', '\\mathchoice': '#1', '\\boldmath': '',
+const KATEX_SHIMS = { '\\ensuremath': '#1', '\\xspace': '', '\\boldmath': '',
   '\\unboldmath': '', '\\textsc': '\\text{#1}', '\\mbox': '\\text{#1}',
   '\\protect': '', '\\nobreak': '', '\\allowbreak': '', '\\qedhere': '', '\\qed': '' };
 // cryptocode's keywords (\pcreturn, \sample …) preview in running text too, not
@@ -2918,6 +3036,7 @@ function applyDrawer(remove) {
   if (!drawerChip.isConnected) { closeDrawer(true); toast('That formula is no longer shown (its window changed): open it again', 'error'); return; }
   if (drawerChip.isConnected) snapshot();
   const src = $('#drawer-src').value;
+  if (drawerChip.classList.contains('setting')) resettle(drawerChip, remove ? '' : src);
   if (remove || !src.trim()) {
     if (drawerFresh) closeDrawer(false);      // with its line breaks
     else {
@@ -2928,7 +3047,9 @@ function applyDrawer(remove) {
     }
   } else {
     const frag = document.createDocumentFragment();
-    renderTokens(L.tokenize(src), frag, {});
+    // a snippet keeps what was around it: the settings before it, a center
+    renderTokens(L.tokenize(src), frag, { settings: drawerChip.dataset.settings || '',
+      env: drawerChip.classList.contains('snippet-center') ? ['center'] : [] });
     const last = frag.lastChild;
     const host = drawerChip.parentElement && drawerChip.parentElement.closest('[contenteditable=true]');
     drawerChip.replaceWith(frag);
@@ -4049,13 +4170,14 @@ let FIGVER;
 async function refreshFigures() {
   const d = await (await fetch('/api/doc')).json();
   DOC.figs = d.figs || {};
+  DOC.em = d.em;
   for (const seg of ORDER) {
     if ((seg.kind !== 'figure' && seg.kind !== 'table') || seg.touched || !seg.el) continue;
     const url = DOC.figs[seg.src];
     const box = seg.el.querySelector(':scope > div:first-child');
     const shown = box && box.querySelector(':scope > img, :scope > .tabular-preview, :scope > .game-preview, :scope > div.small:not(.stale-note)');
     if (!url || !shown || (shown.tagName === 'IMG' && shown.getAttribute('src') === url && !shown.classList.contains('stale'))) continue;
-    const img = el('img'); img.src = url; img.alt = seg.kind === 'figure' ? 'Figure' : 'Table';
+    const img = figImg(url, seg.kind === 'figure' ? 'Figure' : 'Table');
     shown.replaceWith(img);
     for (const n of box.querySelectorAll(':scope > .stale-note')) n.remove();
   }
@@ -5701,6 +5823,9 @@ function insertNodes(nodes) {
   const last = nodes[nodes.length - 1];
   r.insertNode(frag);
   setCaretAfter(last);
+  // list items among them: each a block of its own, as on a fresh render
+  const host = last && last.isConnected && (last.nodeType === 1 ? last : last.parentElement).closest('.para');
+  if (host && nodes.some((n) => n.nodeType === 1 && (n.classList.contains('item') || n.querySelector('.chip.item')))) hangItems(host);
   markEditedSoon();
   return true;
 }
@@ -5788,7 +5913,9 @@ function insertMath(display) {
 // nothing at all.  A deletion that takes one without its partner leaves
 // LaTeX that does not build, often with nothing on screen to show it, so a
 // deletion keeps such a mark and says so.
-const envOf = (n) => n && n.nodeType === 1 && n.classList.contains('chip') && /^\s*\\(begin|end)\s*\{([^}]*)\}/.exec(n.dataset.src || '');
+// (marks only: a chip holding a whole environment, a tabular or an align, is
+// balanced, and goes as any other chip)
+const envOf = (n) => n && n.nodeType === 1 && n.classList.contains('chip') && n.classList.contains('envmark') && /^\s*\\(begin|end)\s*\{([^}]*)\}/.exec(n.dataset.src || '');
 const envName = (n) => { const m = envOf(n); return m && (m[2] === 'abstract' ? 'the abstract' : '\\' + m[1] + '{' + m[2] + '}'); };
 // The marks of a range (whole chips only), in order.
 function envChipsIn(r) {
@@ -6599,6 +6726,8 @@ function searchMaps() {
         if (n.nodeType === 3) { parts.push({ start: text.length, node: n }); text += n.data; }
         else if (n.nodeType === 1 && n.classList.contains('chip')) {
           if (n.classList.contains('tie') || n.classList.contains('nl')) { parts.push({ start: text.length, chip: n }); text += ' '; }
+          // LaTeX typeset as a picture: its words, found as the whole picture
+          else if (n.classList.contains('snippet') && !n.classList.contains('blank')) { parts.push({ start: text.length, chip: n }); text += '\u0003' + snippetWords(n.dataset.src) + '\u0004'; }
           else if (lit && n.classList.contains('math')) { parts.push({ start: text.length, chip: n }); text += '\u0001' + normMath(searchMathBody(n.dataset.src)) + '\u0002'; }
           else { parts.push({ start: text.length, chip: n }); text += '\u0000'; }
         } else if (n.nodeType === 1) visit(n);
@@ -6633,11 +6762,27 @@ document.addEventListener('focusin', (e) => {
 });
 
 // a piece of the searchable text as a person reads it
-const readable = (t) => t.replace(/\u0001([^\u0001\u0002]*)\u0002/g, '$$$1$$').replace(/[\u0001\u0002]/g, '').replace(/\u0000/g, '…');
+const readable = (t) => t.replace(/\u0001([^\u0001\u0002]*)\u0002/g, '$$$1$$').replace(/[\u0001-\u0004]/g, '').replace(/\u0000/g, '…');
+// the words of a snippet's LaTeX (\textbf{Symbol} & \textbf{Unpacked} -> Symbol Unpacked)
+function snippetWords(src) {
+  // \begin{env} and its arguments ({|p{0.3\linewidth}|l|}, [t]) say nothing
+  const re = /\\begin\{[^}]*\}/g;
+  let out = '', at = 0, m;
+  while ((m = re.exec(src))) {
+    let e = m.index + m[0].length;
+    while (src[e] === '{' || src[e] === '[') { const g = L.groupEnd(src, e); if (g < 0) break; e = g; }
+    out += src.slice(at, m.index) + ' ';
+    at = re.lastIndex = e;
+  }
+  src = out + src.slice(at);
+  return src.replace(/\\end\{[^}]*\}/g, ' ').replace(/\\[A-Za-z@]+\*?/g, ' ')
+    .replace(/\\./g, ' ').replace(/[{}$&~|]/g, ' ').replace(/\s+/g, ' ');
+}
 function runFind(keepIndex) {
   const re = findRegex();
   FIND.matches = [];
   FIND.ctx = [];
+  FIND.snip = [];       // per match: the snippet chip it is in, or null
   if (re) {
     for (const map of searchMaps()) {
       re.lastIndex = 0;
@@ -6645,12 +6790,15 @@ function runFind(keepIndex) {
       while ((m = re.exec(map.text))) {
         if (!m[0].length) { re.lastIndex++; continue; }
         if (m[0].includes('\u0000')) continue;          // never across maths or LaTeX
+        if (/[\u0003\u0004]/.test(m[0])) continue;       // nor into or out of a picture
+        const inSnip = map.text.lastIndexOf('\u0003', m.index) > map.text.lastIndexOf('\u0004', m.index);
         const a = posAt(map, m.index, false), b = posAt(map, m.index + m[0].length, true);
         if (!a || !b) continue;
         const r = document.createRange();
         if (a[0] === 'before') r.setStartBefore(a[1]); else if (a[0] === 'after') r.setStartAfter(a[1]); else r.setStart(a[0], a[1]);
         if (b[0] === 'after') r.setEndAfter(b[1]); else if (b[0] === 'before') r.setEndBefore(b[1]); else r.setEnd(b[0], b[1]);
         FIND.matches.push(r);
+        FIND.snip.push(inSnip && a[0] === 'before' ? a[1] : null);
         FIND.ctx.push([map.text.slice(Math.max(0, m.index - 40), m.index), m[0], map.text.slice(m.index + m[0].length, m.index + m[0].length + 60)].map(readable));
       }
     }
@@ -6686,11 +6834,15 @@ function paintFind(scroll) {
   if (selRow) selRow.scrollIntoView({ block: 'nearest' });
   const n = FIND.matches.length;
   $('#find-count').textContent = $('#find-q').value ? (n ? `${FIND.cur + 1} of ${n}` : 'no match') : '';
+  // a match in a picture: the picture is outlined (a text highlight does not show on it)
+  for (const c of document.querySelectorAll('#doc .chip.find-hit')) c.classList.remove('find-hit', 'find-cur');
+  (FIND.snip || []).forEach((c, i) => { if (c && $('#find-q').value) c.classList.add('find-hit'); if (c && i === FIND.cur) c.classList.add('find-cur'); });
   if (!(window.CSS && CSS.highlights)) return;
-  CSS.highlights.set('find', new Highlight(...FIND.matches));
+  // (a picture is outlined, not painted over)
+  CSS.highlights.set('find', new Highlight(...FIND.matches.filter((r, i) => !(FIND.snip || [])[i])));
   if (FIND.cur >= 0 && FIND.matches[FIND.cur]) {
     const r = FIND.matches[FIND.cur];
-    CSS.highlights.set('findcur', new Highlight(r));
+    if ((FIND.snip || [])[FIND.cur]) CSS.highlights.delete('findcur'); else CSS.highlights.set('findcur', new Highlight(r));
     if (scroll) revealRange(r, false);
   } else CSS.highlights.delete('findcur');
 }
@@ -6710,9 +6862,11 @@ function replacement(matchText) {
   return matchText.replace(re, r);
 }
 
+const IN_PICTURE = 'inside LaTeX shown as a picture: click the picture to edit its source';
 function replaceOne() {
   const r = FIND.matches[FIND.cur];
   if (!r) { toast('No match to replace'); return; }
+  if (FIND.snip[FIND.cur]) { toast('This match is ' + IN_PICTURE); return; }
   snapshot();
   replaceRange(r);
   markEditedSoon();
@@ -6723,13 +6877,16 @@ function replaceOne() {
 
 function replaceAllMatches() {
   if (!FIND.matches.length) { toast('No match to replace'); return; }
+  const mine = FIND.matches.filter((r, i) => !FIND.snip[i]);
+  const kept = FIND.matches.length - mine.length;
+  if (!mine.length) { toast('Every match is ' + IN_PICTURE); return; }
   snapshot();
-  const n = FIND.matches.length;
+  const n = mine.length;
   // last to first, so earlier ranges stay valid
-  for (const r of [...FIND.matches].reverse()) replaceRange(r);
+  for (const r of [...mine].reverse()) replaceRange(r);
   markEdited();
   runFind();
-  toast(`Replaced ${n} occurrence${n === 1 ? '' : 's'} (Ctrl+Z undoes)`, 'ok');
+  toast(`Replaced ${n} occurrence${n === 1 ? '' : 's'} (Ctrl+Z undoes)` + (kept ? `; ${kept} ${IN_PICTURE}` : ''), 'ok');
 }
 
 function replaceRange(r) {
@@ -6759,6 +6916,7 @@ function closeFind() {
   $('#findbar').hidden = true;
   FIND.listNav = false;
   if (window.CSS && CSS.highlights) { CSS.highlights.delete('find'); CSS.highlights.delete('findcur'); }
+  for (const c of document.querySelectorAll('#doc .chip.find-hit')) c.classList.remove('find-hit', 'find-cur');
 }
 
 for (const id of ['#find-q', '#find-re', '#find-case', '#find-word', '#find-lit']) $(id).addEventListener('input', () => { FIND.listNav = false; runFind(); });
@@ -7359,11 +7517,15 @@ function renderWordDiff(oldSrc, newSrc, into) {
     into.append(d, n);
     return;
   }
+  // one context for all runs (a list's depth and numbers carry over), and
+  // the items as blocks, as in the page (an item inside a changed run stays inline)
+  const ctx = {};
   for (const r of runs) {
-    if (r.eq) { renderTokens(r.b.map((u) => u.tok), into, {}); continue; }
-    if (r.a.length) { const d = el('span', 'd-del'); renderTokens(r.a.map((u) => u.tok), d, {}); into.append(d); }
-    if (r.b.length) { const n = el('span', 'd-ins'); renderTokens(r.b.map((u) => u.tok), n, {}); into.append(n); }
+    if (r.eq) { renderTokens(r.b.map((u) => u.tok), into, ctx); continue; }
+    if (r.a.length) { const d = el('span', 'd-del'); renderTokens(r.a.map((u) => u.tok), d, ctx); into.append(d); }
+    if (r.b.length) { const n = el('span', 'd-ins'); renderTokens(r.b.map((u) => u.tok), n, ctx); into.append(n); }
   }
+  if (into.classList && into.classList.contains('para')) hangItems(into);
 }
 
 // ---- change peek: hover an edited block's change bar (left of the text)

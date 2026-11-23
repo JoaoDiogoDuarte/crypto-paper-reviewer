@@ -370,7 +370,8 @@ class Env {
     for (const id of this.targets || []) await chrome.cdp.send('Target.closeTarget', { targetId: id }).catch(() => {});
     await this.stopServer();
     try { fs.chmodSync(this.paper, 0o755); } catch (e) { /* gone */ }
-    fs.rmSync(this.dir, { recursive: true, force: true });
+    // (a LaTeX run of the stopped server may still be writing into its cache)
+    fs.rmSync(this.dir, { recursive: true, force: true, maxRetries: 8, retryDelay: 150 });
   }
 }
 
@@ -2955,7 +2956,7 @@ Object.assign(TESTS, {
     if (Math.abs(sticky[0]) > 1 || Math.abs(sticky[1]) > 1.5) throw new Error('bars not stuck together when scrolled: ' + sticky);
   },
 
-  async 'render: tabular preview keeps LaTeX source'(env, page) {
+  async 'render: a tabular in the text is LaTeX typeset as a picture, its source kept; the float preview is HTML'(env, page) {
     const src = String.raw`\begin{tabular}{lr} A&B\\ C&D\end{tabular}`;
     const result = await page.eval(`(() => {
       const src = ${JSON.stringify(src)};
@@ -2964,13 +2965,86 @@ Object.assign(TESTS, {
       const node = renderChip(token, {});
       return { rows: table.querySelectorAll('tr').length,
         cells: table.querySelectorAll('td').length,
-        html: !!node.querySelector('table'), source: node.dataset.src };
+        snippet: node.classList.contains('snippet'), source: node.dataset.src, key: node.dataset.snip };
     })()`);
-    eq(result.rows, 2, 'two HTML table rows');
+    eq(result.rows, 2, 'two HTML table rows (the preview of a float before its build)');
     eq(result.cells, 4, 'four HTML cells');
-    eq(result.html, true, 'standalone tabular is not raw LaTeX');
+    eq(result.snippet, true, 'a tabular in the text is a LaTeX snippet');
     eq(result.source, src, 'tabular source is preserved');
+    eq(result.key, src, 'typeset from its own source');
     untouched(env, 'main.tex', 'sections/body.tex');
+  },
+
+  async 'snippets: settings before a tabular are typeset with it, hidden, and kept through an edit in the drawer'(env, page) {
+    const before = FILES['main.tex'].replace('lazy dog.', 'lazy dog.\n\\renewcommand{\\arraystretch}{1.5}\n\\begin{tabular}{lr} A&B\\\\ C&D\\end{tabular}\nAfter.');
+    env.write('main.tex', before);
+    await page.eval('load(true)');
+    await page.waitFor(`!!document.querySelector('#doc .chip.snippet')`, 8000, 'the tabular snippet');
+    const tab = `document.querySelector('#doc .chip.snippet')`;
+    has(await page.eval(`${tab}.dataset.snip`), '\\renewcommand{\\arraystretch}{1.5}\n\\begin{tabular}', 'the setting goes with the tabular');
+    eq(await page.eval(`(() => { const c = [...document.querySelectorAll('#doc .chip.setting')][0]; return c && getComputedStyle(c).display; })()`), 'none', 'the definition is hidden');
+    hasNot(await page.pageText(), 'renewcommand', 'no LaTeX shows');
+    await page.click(`js:${tab}`);
+    await page.waitFor(`!$('#drawer').hidden`, 3000, 'the drawer');
+    await page.eval(`(() => { const t = $('#drawer-src'); t.value = t.value.replace('A&B', 'A&E'); })()`);
+    await page.click('#drawer-apply');
+    has(await page.eval(`${tab}.dataset.snip`), '\\renewcommand{\\arraystretch}{1.5}\n\\begin{tabular}{lr} A&E', 'the setting stays after the edit');
+    await page.save();
+    eq(env.read('main.tex'), before.replace('A&B', 'A&E'), 'only the cell changed');
+  },
+
+  async 'delete: a cut takes a whole environment shown as one chip (a tabular), none of it stays'(env, page) {
+    env.write('main.tex', FILES['main.tex'].replace('lazy dog.', 'lazy dog.\n\nKeep before. Cut \\begin{tabular}{l} x\\end{tabular} this. Keep after.'));
+    await page.eval('load(true)');
+    await page.waitFor(`!!document.querySelector('#doc .chip.snippet')`, 8000, 'the tabular snippet');
+    await page.eval(`(() => {
+      const ed = ORDER.find((s) => s.src.includes('Keep before')).edit;
+      const w = document.createTreeWalker(ed, NodeFilter.SHOW_TEXT); let a, b, t;
+      while ((t = w.nextNode())) { if (t.data.includes('Cut')) a = t; if (t.data.includes('this.')) b = t; }
+      const r = document.createRange(); r.setStart(a, a.data.indexOf('Cut')); r.setEnd(b, b.data.indexOf('this.') + 5);
+      ed.focus(); getSelection().removeAllRanges(); getSelection().addRange(r);
+    })()`);
+    await page.copy('cut');
+    await page.save();
+    has(env.read('main.tex'), 'Keep before. Keep after.', 'the text and the tabular went together');
+    hasNot(env.read('main.tex'), 'tabular', 'no part of the tabular stays');
+  },
+
+  async 'lists: each item is a block with a hanging marker; typing in an item and a list from the toolbar save as typed'(env, page) {
+    const before = FILES['main.tex'].replace('lazy dog.', 'lazy dog.\n\\begin{itemize}\n  \\item One item.\n  \\item Two item.\n\\end{itemize}\nAfter the list.');
+    env.write('main.tex', before);
+    await page.eval('load(true)');
+    await page.waitFor(`document.querySelectorAll('#doc .li').length === 2`, 8000, 'two item blocks');
+    eq(await page.eval(`getComputedStyle(document.querySelector('#doc .li')).display`), 'block', 'an item is a block');
+    await page.select('Two item.', 'end');
+    await page.type(' More.');
+    await page.save();
+    eq(env.read('main.tex'), before.replace('Two item.', 'Two item. More.'), 'only the typed words');
+    await page.select('After the list.', 'end');
+    await page.click(tb('itemize'));
+    eq(await page.eval(`getSelection().toString()`), 'text', 'the placeholder is selected');
+    eq(await page.eval(`[...document.querySelectorAll('#doc .chip.item')].every((c) => c.parentElement.classList.contains('li'))`), true, 'the new item is a block too');
+    await page.type('three');
+    await page.save();
+    has(env.read('main.tex'), 'After the list.\n\\begin{itemize}\n  \\item three\n\\end{itemize}', 'the new list');
+  },
+
+  async 'find: a word inside LaTeX shown as a picture is found; Replace all leaves the picture alone'(env, page) {
+    const before = FILES['main.tex'].replace('lazy dog.', 'lazy dog. Bravo here and \\begin{tabular}{l} Bravo\\end{tabular} there.');
+    env.write('main.tex', before);
+    await page.eval('load(true)');
+    await page.waitFor(`!!document.querySelector('#doc .chip.snippet')`, 8000, 'the tabular snippet');
+    await page.eval(`(() => { openFind(false); $('#find-q').value = 'Bravo'; $('#find-q').dispatchEvent(new Event('input')); })()`);
+    eq(await page.eval(`FIND.matches.length`), 2, 'both found');
+    eq(await page.eval(`FIND.snip.filter(Boolean).length`), 1, 'one of them in the picture');
+    await page.eval(`$('#find-r').value = 'Charlie'; replaceAllMatches()`);
+    await page.save();
+    eq(env.read('main.tex'), before.replace('Bravo here', 'Charlie here'), 'only the word outside the picture');
+    has(env.read('main.tex'), '\\begin{tabular}{l} Bravo\\end{tabular}', 'the picture is untouched');
+  },
+
+  async 'maths: no line break between an inline formula and the comma after it'(env, page) {
+    eq(await page.eval(`(() => { const c = document.querySelector('#doc .chip.math:not(.display)'); return c ? getComputedStyle(c, '::after').content : 'none'; })()`), '"⁠"', 'a word joiner after the formula');
   },
 
   async 'Keys dialog: a new shortcut works, is saved in the config, and the old one stops'(env, page) {
