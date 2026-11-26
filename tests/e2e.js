@@ -3029,6 +3029,22 @@ Object.assign(TESTS, {
     has(env.read('main.tex'), 'After the list.\n\\begin{itemize}\n  \\item three\n\\end{itemize}', 'the new list');
   },
 
+  async 'lists: a description label is typeset (maths, \\textbf) and bold; typing after it saves as typed'(env, page) {
+    const before = FILES['main.tex'].replace('lazy dog.', 'lazy dog.\n\\begin{description}\n  \\item[$r_T$] is the round.\n  \\item[\\textbf{Sign}${}_k$] runs round.\n  \\item[{a]b}] odd.\n\\end{description}\n\\begin{itemize}\n  \\item[$x$] plain.\n\\end{itemize}\nAfter the list.');
+    env.write('main.tex', before);
+    await page.eval('load(true)');
+    await page.waitFor(`document.querySelectorAll('#doc .li').length === 4`, 8000, 'four item blocks');
+    const marks = await page.eval(`[...document.querySelectorAll('#doc .itemmark')].map((m) => [m.textContent.includes('$') || m.textContent.includes('\\\\'), !!m.querySelector('.katex'), m.style.fontWeight])`);
+    eq(JSON.stringify(marks.map((m) => m[0])), '[false,false,false,false]', 'no label shows its source');
+    eq(JSON.stringify(marks.map((m) => m[1])), '[true,true,false,true]', 'the maths of the labels typeset');
+    eq(JSON.stringify(marks.map((m) => m[2])), '["bold","bold","bold",""]', 'bold in a description only');
+    eq(await page.eval(`document.querySelectorAll('#doc .itemmark')[2].textContent`), 'a]b', 'a bracket in braces stays in the label');
+    await page.select('runs round.', 'end');
+    await page.type(' More.');
+    await page.save();
+    eq(env.read('main.tex'), before.replace('runs round.', 'runs round. More.'), 'only the typed words');
+  },
+
   async 'find: a word inside LaTeX shown as a picture is found; Replace all leaves the picture alone'(env, page) {
     const before = FILES['main.tex'].replace('lazy dog.', 'lazy dog. Bravo here and \\begin{tabular}{l} Bravo\\end{tabular} there.');
     env.write('main.tex', before);

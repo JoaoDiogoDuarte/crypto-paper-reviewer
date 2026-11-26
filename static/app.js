@@ -767,7 +767,9 @@ function hangItems(p) {
       li.style.setProperty('--depth', n.dataset.depth || 1);
       const mark = n.querySelector('.itemmark');
       // the block indents by depth; the space after \item in the source separates
-      if (mark) mark.textContent = mark.textContent.replace(/^\u00a0+/, '').replace(/ $/, '');
+      // (only its text ends: a typeset label keeps its maths)
+      if (mark && mark.firstChild && mark.firstChild.nodeType === 3) mark.firstChild.data = mark.firstChild.data.replace(/^\u00a0+/, '');
+      if (mark && mark.lastChild && mark.lastChild.nodeType === 3) mark.lastChild.data = mark.lastChild.data.replace(/ $/, '');
       p.insertBefore(li, n);
       li.append(n);
     } else if (chipOf('listend')) li = null;
@@ -1504,12 +1506,22 @@ function renderChip(tok, ctx) {
     const lists = (ctx.lists = ctx.lists || []);
     const top = lists[lists.length - 1] || { env: 'itemize', n: 0 };
     top.n++;
-    const opt = /^\\item\s*\[([^\]]*)\]/.exec(tok.s);
-    const mark = opt ? opt[1] : top.env === 'enumerate' ? top.n + '.' : '•';
+    // the label is typeset (maths, \textbf), bold in a description as in LaTeX;
+    // brackets inside braces do not end it (\item[{a]b}])
+    const ob = /^\\item\s*\[/.exec(tok.s);
+    const oe = ob ? L.groupEnd(tok.s, ob[0].length - 1) : -1;
+    const opt = oe > 0 ? tok.s.slice(ob[0].length, oe - 1) : null;
     const c = chip('item', tok.s);
     c.dataset.depth = Math.max(1, lists.length);
-    c.append(el('span', 'itemmark', '\u00a0'.repeat(3 * Math.max(0, lists.length - 1)) + mark + ' '));
-    if (opt) c.querySelector('.itemmark').style.fontWeight = 'bold';
+    const mark = el('span', 'itemmark', '\u00a0'.repeat(3 * Math.max(0, lists.length - 1)));
+    if (opt !== null) {
+      const lab = el('span', 'itemlabel');
+      renderTokens(L.tokenize(opt), lab, ctx);
+      mark.append(lab);
+      if (top.env === 'description') mark.style.fontWeight = 'bold';
+    } else mark.append(top.env === 'enumerate' ? top.n + '.' : '•');
+    mark.append(' ');
+    c.append(mark);
     return c;
   }
   // \textnormal{…}, \textsf{…}, \mbox{…} around text with citations or maths:
