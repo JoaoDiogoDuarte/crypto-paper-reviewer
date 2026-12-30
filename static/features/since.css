@@ -1,0 +1,29 @@
+/* Since you last read (since.js): the cards of the changes. */
+body.co-since #diffbar { display: none; }
+.since-place { margin-top: 5px; font-weight: 600; }
+.since-row .since-place { display: inline; }
+.since-words { font: 14px/1.5 var(--font-text); overflow: hidden; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; }
+/* (a formula cannot be cut at a word: the third line is out of sight) */
+.since-row .since-words { display: block; max-height: 3em; color: var(--faded); }
+.since-words .chip { pointer-events: none; }
+.since-words .chip.display, .since-words .katex-display { display: inline; margin: 0; }
+.since-why { margin-top: 9px; }
+.since-subject { font-weight: 600; }
+.since-body { margin-top: 3px; color: var(--faded); font-style: italic; white-space: pre-wrap; overflow-wrap: anywhere; }
+.since-base { margin-top: 10px; }
+.since-base select { flex: 1 1 120px; }
+.since-all { margin-left: auto; }
+.since-foot { margin-top: 12px; }
+.since-first button { margin-top: 10px; }
+#panel-coauthors .since-row { cursor: pointer; }
+/* Revert stands inside the block, as the panel is where it would be, and
+   only under the mouse: it covers words */
+body.co-since .diff-revert { right: .2em; transform: none; }
+body.co-since .seg.diff-current:not(:hover) > .diff-revert:not(:focus-visible) { opacity: 0; pointer-events: none; }
+.co-from { color: var(--faded); font-size: 12px; margin-bottom: 6px; }
+/* the signs of a formula that changed */
+.katex .d-del, .katex .d-ins { border-radius: 2px; padding: 0 .04em; }
+.katex .d-del { position: relative; text-decoration: none; }
+.katex .d-del::after { content: ''; position: absolute; left: 0; right: 0; top: 52%; border-top: 1.5px solid #c33; }
+.katex .d-ins { text-decoration: none; border-bottom: 1.5px solid #2a3; }
+@media print { .since-words { display: none; } }

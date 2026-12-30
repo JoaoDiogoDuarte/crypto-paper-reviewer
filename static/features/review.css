@@ -1,0 +1,22 @@
+/* All, the first tab of Review (review.js) */
+.rv-head { display: flex; align-items: baseline; gap: 8px; margin: 2px 4px 10px; color: var(--faded); font: 13px/1.45 var(--font-ui); }
+.rv-at { margin-left: auto; white-space: nowrap; color: var(--ink); font-variant-numeric: tabular-nums; }
+#panel-review { font: 13px/1.45 var(--font-ui); }
+#panel-review .rv-row { gap: 8px; margin: 2px 0; padding: 6px 10px 6px 12px; }
+.rv-row::before { content: ''; position: absolute; left: 3px; top: 7px; bottom: 7px; width: 3px; border-radius: 2px; background: var(--rv, var(--co)); }
+.rv-check, .rv-error { --rv: var(--popout); }
+.rv-error { --rv: var(--critical); }
+.rv-proposal { --rv: var(--ai); }
+.rv-kind { flex: none; font-weight: 600; }
+.rv-line { min-width: 0; color: var(--faded); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rv-line:has(.check-maths) { white-space: normal; }   /* (a formula cut in its middle says nothing) */
+.rv-row:hover .rv-line { color: var(--ink); }
+.rv-row:focus-visible { outline: 2px solid var(--salient); outline-offset: -1px; }
+#panel-review .co-card { margin: 6px 4px; }
+#panel-review :is(.rv-check, .rv-proposal, .rv-error).co-card { box-shadow: inset 3px 0 0 var(--rv), 0 0 0 1.5px var(--ink); padding-left: 14px; }
+#panel-review .card-head .co-name { font-weight: 400; color: var(--faded); min-width: 0; }
+#panel-review .co-said .co-name { font-weight: 600; color: var(--ink); }
+.rv-more { margin: 12px 4px 0; color: var(--faded); }
+/* a count of two figures stays beside its word */
+#panel .panel-tab { white-space: nowrap; padding-inline: 9px; }
+#panel .panel-tabs { gap: 5px; }

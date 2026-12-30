@@ -1,0 +1,13 @@
+/* the lists before something is deleted or written one way (unused.js) */
+.check-all { margin: .1em 0 .4em .45em; font-size: .92em; padding: .1em .5em; }
+.check-same { display: flex; flex-wrap: wrap; gap: .3em; margin: 0 0 .3em .6em; }
+.check-same .check-pair { margin: 0; max-width: 100%; overflow-wrap: anywhere; }
+.once-body p { margin: .4em 0; }
+.once-list { list-style: none; margin: .3em 0; padding: 0; }
+.once-list li { display: flex; flex-wrap: wrap; gap: .1em .8em; padding: .3em 0; border-top: 1px solid var(--line); }
+.once-list li:first-child { border-top: 0; }
+.once-where { color: var(--muted); }
+.once-places li { display: block; }
+.once-places .once-where { display: block; font-size: .92em; }
+.once-line { font-family: var(--mono, monospace); font-size: .92em; overflow-wrap: anywhere; }
+.once-line .d-ins { margin-left: .2em; }

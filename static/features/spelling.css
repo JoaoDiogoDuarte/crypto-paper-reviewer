@@ -1,0 +1,4 @@
+/* The lines under misspelled words that spelling.js draws; the browser's own go. */
+.own-spelling #doc::spelling-error, .own-spelling #doc *::spelling-error { text-decoration: none; }
+::highlight(misspelled) { text-decoration: underline wavy 1px light-dark(#d33, #ff7b72); text-underline-offset: 2px; }
+@media print { ::highlight(misspelled) { text-decoration: none; } }

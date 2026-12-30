@@ -1,0 +1,15 @@
+/* A window of half a phone's width, or 300 % zoom: nothing is cut or lies over
+   something else. */
+@media (max-width: 520px) {
+  .dlg .fv-head { position: relative; padding-right: 48px; }
+  .dlg .fv-head > .xclose { position: absolute; top: 14px; right: 12px; margin: 0; }
+  .keyrow { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .keyrow > :first-child { grid-column: 1 / -1; }
+  #srcfiles { flex-basis: 7.5em; }
+  #srchead { flex-wrap: wrap; height: auto; }
+}
+/* The Save button stays whole beside the scroll bar. */
+@media (max-width: 430px) {
+  #bar { gap: 2px; padding: 0 4px; }
+  #views button, #words-row > button, #play { padding-inline: 3px; }
+}

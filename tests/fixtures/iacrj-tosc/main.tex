@@ -1,0 +1,66 @@
+% The class IACR recommends for CiC, ToSC and TCHES, after iacrj-template.tex:
+% both abstracts, a footnote of an author, funding, cleveref through a hook.
+\documentclass[journal=tosc,version=preprint]{iacrj}
+\license{CC-BY-4.0}
+\usepackage{booktabs}
+\AtEndPreamble{\usepackage[capitalise]{cleveref}\crefname{problem}{Problem}{Problems}\crefname{conjecture}{Conjecture}{Conjectures}}
+
+\title[running = {Short Title}]{A Title for a Cipher}
+\subtitle{With a Subtitle}
+
+\addauthor[orcid    = {0000-0003-1010-8157},
+           inst     = {1,2},
+           footnote = {An example footnote.},
+           email    = {first@example.org},
+           surname  = {Author}
+          ]{First Author}
+\addauthor[inst = {2}, email = {second@example.org}]{Second Author}
+
+\addaffiliation[ror     = 031v4g827,
+                department = {Computer Science},
+                city    = {Leuven},
+                country = {Belgium}
+               ]{University One}
+\addaffiliation[city={San Jose},country={USA}]{Self}
+\addfunding[country={USA}]{Some Foundation}
+
+\begin{document}
+\maketitle
+\keywords{ciphers, unit impulse}
+
+\begin{abstract}
+  We test $x \oplus y$ with a \emph{macro}.
+\end{abstract}
+\begin{textabstract}
+  We test x xor y.
+\end{textabstract}
+
+\section{Introduction}\label{sec:intro}
+A cipher~\cite{RSA78}; see \cref{thm:a,claim:b}, \cref{conj:c} and \Cref{tab:t}.
+\begin{theorem}\label{thm:a}
+It holds.
+\end{theorem}
+\begin{claim}
+Unnumbered here.
+\end{claim}
+\begin{problem}\label{claim:b}
+Find it.
+\end{problem}
+\begin{conjecture}\label{conj:c}
+It exists.
+\end{conjecture}
+\begin{table}
+\caption{Rounds}\label{tab:t}
+\centering
+\begin{tabular}{lr}
+\toprule
+A & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Acknowledgments}
+We thank Dora Secret.
+
+\bibliography{refs}
+\end{document}

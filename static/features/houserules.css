@@ -1,0 +1,9 @@
+/* the question about tidying (houserules.js): over the figure window too, whose Ctrl+S asks it */
+#askbox:has(.tidy) { z-index: 50; width: min(52em, 94vw); }
+.tidy { white-space: normal; max-height: 55vh; overflow: auto; }
+.tidy-place { margin: 0 0 .8em; }
+.tidy-where, .tidy-more { color: var(--muted); font-size: 12.5px; overflow-wrap: anywhere; }
+.tidy-line { display: grid; grid-template-columns: 5.2em 1fr; margin-top: .2em; }
+.tidy-line > span { color: var(--muted); font-size: 12.5px; }
+.tidy-line code { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; }
+.tidy-line mark { background: var(--find); color: inherit; border-radius: 2px; }

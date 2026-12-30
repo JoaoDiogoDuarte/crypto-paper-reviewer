@@ -1,0 +1,41 @@
+\section{The Two Games}\label{sec:games}
+
+We write $\Func{n}$ for the set of all functions from $\{0,1\}^n$ to $\{0,1\}^n$, and $\Perm{n}$ for the set of all permutations of $\{0,1\}^n$.
+
+\begin{definition}[Switching advantage]\label{def:adv}
+Let $\rho\sample\Func{n}$ and $\pi\sample\Perm{n}$.
+The switching advantage of an adversary $\A$ is
+\[
+  \Adv{sw}{\A} = \bigl|\Pr[\A^{\rho}=1]-\Pr[\A^{\pi}=1]\bigr|.
+\]
+\end{definition}
+
+An adversary gains nothing by repeating a query, so we assume that all its queries are distinct.
+\Cref{fig:games} answers them by sampling as the game goes.
+Game $\G{0}$ is a random function, and $\G{1}$ is a random permutation.
+
+\begin{figure*}[t]
+\begin{minipage}{.48\textwidth}
+\begin{algorithmic}[1]
+\Statex \underline{Game $\G{0}$, oracle $\mathcal{O}(x)$}
+\State $y\sample\{0,1\}^n$
+\If{$y\in\Range$}
+  \State $\Bad\gets 1$
+\EndIf
+\State $\Range\gets\Range\cup\{y\}$
+\State \Return $y$
+\end{algorithmic}
+\end{minipage}\hfill
+\begin{minipage}{.48\textwidth}
+\begin{algorithmic}[1]
+\Statex \underline{Game $\G{1}$, oracle $\mathcal{O}(x)$}
+\State $y\sample\{0,1\}^n$
+\If{$y\in\Range$}
+  \State $\Bad\gets 1$; $y\sample\{0,1\}^n\setminus\Range$
+\EndIf
+\State $\Range\gets\Range\cup\{y\}$
+\State \Return $y$
+\end{algorithmic}
+\end{minipage}
+\caption{Games $\G{0}$ and $\G{1}$. The set $\Range$ of earlier answers starts empty, and $\Bad$ starts at $0$.}\label{fig:games}
+\end{figure*}

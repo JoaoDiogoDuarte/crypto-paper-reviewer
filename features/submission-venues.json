@@ -1,0 +1,523 @@
+{
+ "about": "Rules for the panel Submission. Your own changes go in submission-venues.json beside your recent papers, not here. A rule in \"unconfirmed\" was not found on the page of the venue. \"read\" is the day the source was read, empty when it was not.",
+ "venues": [
+  {
+   "id": "eurocrypt-2027",
+   "name": "Eurocrypt 2027",
+   "classes": [
+    "llncs"
+   ],
+   "anonymous": true,
+   "page_numbers": true,
+   "strict_layout": true,
+   "pages": 27,
+   "not_counted": [
+    "references",
+    "appendices"
+   ],
+   "notes": [
+    "Reviewers need not read the supplementary material. It follows the main body.",
+    "References should have DOIs where possible.",
+    "Read in the copy of the Internet Archive of 11 August 2026, since the site did not answer."
+   ],
+   "source": "https://eurocrypt.iacr.org/2027/papersubmission.php",
+   "read": "2026-12-28"
+  },
+  {
+   "id": "eurocrypt-2027-final",
+   "name": "Eurocrypt 2027, final version",
+   "classes": [
+    "llncs"
+   ],
+   "anonymous": false,
+   "strict_layout": true,
+   "pages": 30,
+   "not_counted": [],
+   "notes": [
+    "Read in the copy of the Internet Archive of 11 August 2026, since the site did not answer."
+   ],
+   "source": "https://eurocrypt.iacr.org/2027/papersubmission.php",
+   "read": "2026-12-28"
+  },
+  {
+   "id": "crypto-2026",
+   "name": "Crypto 2026",
+   "classes": [
+    "llncs"
+   ],
+   "anonymous": true,
+   "page_numbers": true,
+   "strict_layout": true,
+   "pages": 30,
+   "not_counted": [
+    "references",
+    "appendices"
+   ],
+   "notes": [
+    "The rules of Crypto 2027 were not published at this address when this was read.",
+    "Read in the copy of the Internet Archive of 24 June 2026, since the site did not answer."
+   ],
+   "source": "https://crypto.iacr.org/2026/papersubmission.php",
+   "read": "2026-12-28"
+  },
+  {
+   "id": "asiacrypt-2026",
+   "name": "Asiacrypt 2026",
+   "classes": [
+    "llncs"
+   ],
+   "anonymous": true,
+   "page_numbers": true,
+   "strict_layout": true,
+   "pages": 28,
+   "not_counted": [
+    "references",
+    "appendices"
+   ],
+   "notes": [
+    "Type 1 fonts are preferred to Type 3 fonts.",
+    "Read in the copy of the Internet Archive of 11 August 2026, since the site did not answer."
+   ],
+   "source": "https://asiacrypt.iacr.org/2026/papersubmission.php",
+   "read": "2026-12-28"
+  },
+  {
+   "id": "pkc-2026",
+   "name": "PKC 2026",
+   "classes": [
+    "llncs"
+   ],
+   "anonymous": true,
+   "page_numbers": true,
+   "strict_layout": true,
+   "pages": 30,
+   "not_counted": [
+    "references",
+    "appendices"
+   ],
+   "notes": [
+    "Read in the copy of the Internet Archive of 18 November 2025, since the site did not answer."
+   ],
+   "source": "https://pkc.iacr.org/2026/papersubmission.php",
+   "read": "2026-12-28"
+  },
+  {
+   "id": "tcc-2026",
+   "name": "TCC 2026",
+   "classes": [
+    "llncs"
+   ],
+   "anonymous": true,
+   "page_numbers": true,
+   "strict_layout": true,
+   "pages": null,
+   "not_counted": [
+    "references",
+    "appendices"
+   ],
+   "unconfirmed": [
+    "anonymous"
+   ],
+   "notes": [
+    "No page limit, but reviewers need not read past page 15.",
+    "Another class is allowed too, with a font of at least 11pt and reasonable margins.",
+    "Read in the copy of the Internet Archive of 18 May 2026, since the site did not answer."
+   ],
+   "source": "https://tcc.iacr.org/2026/papersubmission.php",
+   "read": "2026-12-28"
+  },
+  {
+   "id": "cic",
+   "name": "IACR Communications in Cryptology",
+   "classes": [
+    "iacrcc",
+    "iacrj"
+   ],
+   "options": [
+    "version=submission"
+   ],
+   "anonymous": true,
+   "strict_layout": true,
+   "pages": 20,
+   "not_counted": [
+    "references",
+    "appendices"
+   ],
+   "unconfirmed": [
+    "strict_layout"
+   ],
+   "notes": [
+    "Proofs of the main theorems count as pages, also in an appendix.",
+    "A longer paper is submitted as a \"long paper\", without a limit.",
+    "The page names the class iacrcc. IACR now recommends iacrj.",
+    "Read in a copy of the Internet Archive, since the site did not answer."
+   ],
+   "source": "https://cic.iacr.org/callforpapers",
+   "read": "2026-12-28"
+  },
+  {
+   "id": "tosc",
+   "name": "IACR ToSC (FSE)",
+   "classes": [
+    "iacrtrans",
+    "iacrj"
+   ],
+   "anonymous": true,
+   "strict_layout": true,
+   "pages": 20,
+   "not_counted": [
+    "references",
+    "appendices"
+   ],
+   "unconfirmed": [
+    "classes",
+    "strict_layout",
+    "pages"
+   ],
+   "notes": [
+    "Up to 40 pages when the title ends with \"(Long Paper)\".",
+    "Test values and source code in the supplementary material are not counted.",
+    "Read in the copy of the Internet Archive of 30 May 2024, since the site did not answer. The rules may have changed since."
+   ],
+   "source": "https://tosc.iacr.org/index.php/ToSC/about/submissions",
+   "read": "2026-12-28"
+  },
+  {
+   "id": "tches",
+   "name": "IACR TCHES (CHES)",
+   "classes": [
+    "iacrtrans",
+    "iacrj"
+   ],
+   "anonymous": true,
+   "strict_layout": true,
+   "pages": 20,
+   "not_counted": [
+    "references"
+   ],
+   "unconfirmed": [
+    "classes",
+    "anonymous",
+    "pages",
+    "not_counted",
+    "strict_layout"
+   ],
+   "notes": [
+    "The page of the venue could not be opened: every rule here is from memory."
+   ],
+   "source": "https://ches.iacr.org/2027/papersubmission.php",
+   "read": ""
+  },
+  {
+   "id": "usenix-security-2027",
+   "name": "USENIX Security '27",
+   "classes": [
+    "article"
+   ],
+   "style": "usenix",
+   "anonymous": true,
+   "strict_layout": true,
+   "paper": "letter",
+   "pages": 13,
+   "not_counted": [
+    "references",
+    "appendices"
+   ],
+   "sections": [
+    "Open Science"
+   ],
+   "recommended_sections": [
+    "Ethics"
+   ],
+   "notes": [
+    "The Open Science appendix says where the artifacts are, behind an anonymous link, or why there are none.",
+    "The use of AI tools is stated in the submission form."
+   ],
+   "source": "https://www.usenix.org/conference/usenixsecurity27/call-for-papers",
+   "read": "2026-12-28"
+  },
+  {
+   "id": "usenix-security-2027-final",
+   "name": "USENIX Security '27, final version",
+   "classes": [
+    "article"
+   ],
+   "style": "usenix",
+   "anonymous": false,
+   "strict_layout": true,
+   "paper": "letter",
+   "pages": 20,
+   "not_counted": [],
+   "sections": [
+    "Open Science",
+    "Acknowledgments"
+   ],
+   "recommended_sections": [
+    "Ethics"
+   ],
+   "notes": [
+    "The acknowledgments name all sources of funding."
+   ],
+   "source": "https://www.usenix.org/conference/usenixsecurity27/call-for-papers",
+   "read": "2026-12-28"
+  },
+  {
+   "id": "ieee-sp-2027",
+   "name": "IEEE S&P 2027",
+   "classes": [
+    "IEEEtran"
+   ],
+   "options": [
+    "conference",
+    "compsoc"
+   ],
+   "anonymous": true,
+   "strict_layout": true,
+   "paper": "letter",
+   "pages": 13,
+   "not_counted": [
+    "references",
+    "appendices"
+   ],
+   "total_pages": 18,
+   "notes": [
+    "For SoK papers the references do not count towards the 18 pages.",
+    "No full CVE identifiers in the paper.",
+    "The ethics considerations are a field of the submission form."
+   ],
+   "source": "https://www.ieee-security.org/TC/SP2027/cfpapers.html",
+   "read": "2026-12-28"
+  },
+  {
+   "id": "euro-sp-2027",
+   "name": "IEEE EuroS&P 2027",
+   "classes": [
+    "IEEEtran"
+   ],
+   "anonymous": true,
+   "strict_layout": true,
+   "paper": "a4",
+   "pages": 13,
+   "not_counted": [
+    "references",
+    "appendices"
+   ],
+   "unconfirmed": [
+    "classes"
+   ],
+   "notes": [
+    "Use the template of the conference, eurosp2027-template.zip.",
+    "Artifacts cannot be on GitHub under a name."
+   ],
+   "source": "https://eurosp2027.ieee-security.org/cfp.html",
+   "read": "2026-12-28"
+  },
+  {
+   "id": "csf-2027",
+   "name": "IEEE CSF 2027",
+   "classes": [
+    "IEEEtran"
+   ],
+   "options": [
+    "conference"
+   ],
+   "anonymous": true,
+   "strict_layout": true,
+   "line_numbers": true,
+   "pages": 12,
+   "not_counted": [
+    "references",
+    "appendices",
+    "ai"
+   ],
+   "unconfirmed": [
+    "strict_layout"
+   ],
+   "notes": [
+    "The use of AI is disclosed in the acknowledgments."
+   ],
+   "source": "https://www.ieee-security.org/TC/CSF2027/cfp.html",
+   "read": "2026-12-28"
+  },
+  {
+   "id": "ccs-2026",
+   "name": "ACM CCS 2026",
+   "classes": [
+    "acmart"
+   ],
+   "options": [
+    "sigconf"
+   ],
+   "anonymous": true,
+   "strict_layout": true,
+   "pages": 12,
+   "not_counted": [
+    "references",
+    "appendices"
+   ],
+   "sections": [
+    "Open Science"
+   ],
+   "recommended_sections": [
+    "Ethics"
+   ],
+   "notes": [
+    "Both appendices come after the references.",
+    "The CCS concepts, keywords and ACM reference format stay in."
+   ],
+   "source": "https://www.sigsac.org/ccs/CCS2026/call-for/call-for-papers.html",
+   "read": "2026-12-28"
+  },
+  {
+   "id": "asiaccs-2027",
+   "name": "ACM AsiaCCS 2027",
+   "classes": [
+    "acmart"
+   ],
+   "options": [
+    "sigconf"
+   ],
+   "anonymous": true,
+   "strict_layout": true,
+   "pages": 12,
+   "not_counted": [
+    "references",
+    "appendices"
+   ],
+   "total_pages": 22,
+   "sections": [
+    "Open Science"
+   ],
+   "notes": [
+    "The Open Science appendix comes after the references."
+   ],
+   "source": "https://asiaccs2027.cityu.edu.mo/call-for-papers/",
+   "read": "2026-12-28"
+  },
+  {
+   "id": "ndss-2027",
+   "name": "NDSS 2027",
+   "classes": [
+    "IEEEtran"
+   ],
+   "options": [
+    "conference"
+   ],
+   "anonymous": true,
+   "strict_layout": true,
+   "paper": "letter",
+   "pages": 13,
+   "not_counted": [
+    "references",
+    "appendices",
+    "ethics"
+   ],
+   "unconfirmed": [
+    "classes",
+    "options",
+    "strict_layout"
+   ],
+   "notes": [
+    "Use the NDSS template. The ethics section is optional and stands just before the references."
+   ],
+   "source": "https://www.ndss-symposium.org/ndss2027/submissions/call-for-papers/",
+   "read": "2026-12-28"
+  },
+  {
+   "id": "popets-2027",
+   "name": "PoPETs 2027",
+   "classes": [
+    "acmart"
+   ],
+   "options": [
+    "sigconf"
+   ],
+   "anonymous": true,
+   "strict_layout": true,
+   "pages": 12,
+   "not_counted": [
+    "references",
+    "appendices",
+    "acknowledgements",
+    "ethics",
+    "open-science",
+    "ai"
+   ],
+   "sections": [
+    "Ethic",
+    "Open Science",
+    "AI"
+   ],
+   "notes": [
+    "The three sections are in the template of 2027, which is mandatory."
+   ],
+   "source": "https://petsymposium.org/authors-2027.php",
+   "read": "2026-12-28"
+  },
+  {
+   "id": "fc-2027",
+   "name": "Financial Cryptography 2027",
+   "classes": [
+    "llncs"
+   ],
+   "anonymous": true,
+   "strict_layout": true,
+   "pages": 15,
+   "not_counted": [
+    "references",
+    "appendices"
+   ],
+   "unconfirmed": [
+    "strict_layout"
+   ],
+   "notes": [
+    "Short papers: 8 pages without references, no appendices. SoK papers: 20 pages."
+   ],
+   "source": "https://fc27.ifca.ai/cfp.html",
+   "read": "2026-12-28"
+  },
+  {
+   "id": "joc",
+   "name": "Journal of Cryptology",
+   "classes": [
+    "sn-jnl",
+    "svjour3",
+    "article"
+   ],
+   "anonymous": false,
+   "pages": null,
+   "not_counted": [],
+   "unconfirmed": [
+    "classes",
+    "anonymous",
+    "pages",
+    "not_counted"
+   ],
+   "notes": [
+    "The page of the venue could not be opened: every rule here is from memory."
+   ],
+   "source": "https://link.springer.com/journal/145/submission-guidelines",
+   "read": ""
+  },
+  {
+   "id": "eprint",
+   "name": "IACR ePrint (preprint)",
+   "classes": [],
+   "anonymous": false,
+   "pages": null,
+   "not_counted": [],
+   "unconfirmed": [
+    "classes",
+    "anonymous",
+    "pages",
+    "not_counted"
+   ],
+   "notes": [
+    "The page of the venue could not be opened: every rule here is from memory.",
+    "No class and no page limit are checked."
+   ],
+   "source": "https://eprint.iacr.org/submit",
+   "read": ""
+  }
+ ]
+}

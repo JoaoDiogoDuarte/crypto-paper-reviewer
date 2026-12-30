@@ -1,0 +1,47 @@
+/* What the assistant proposes: in the page, and its card in the panel (proposals.js) */
+#doc .prop-under { display: none !important; }
+.prop-text { position: relative; }
+.prop-tag { position: absolute; right: 0; top: -1.35em; color: var(--ai); font: 500 11px/1.3 var(--font-ui); font-style: normal; letter-spacing: 0; text-indent: 0; user-select: none; pointer-events: none; }
+.prop { border-radius: 3px; outline: none; }
+.prop.cur { background: color-mix(in srgb, var(--ai) 8%, transparent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--ai) 8%, transparent); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.prop:focus { box-shadow: 0 0 0 2px color-mix(in srgb, var(--ai) 40%, transparent); }
+.prop[contenteditable=false] { cursor: pointer; }
+.prop-ins { color: var(--ai); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.prop-del { color: var(--faded); text-decoration: line-through; text-decoration-thickness: 1px; }
+.prop-del + .prop-ins { margin-left: .2em; }
+.prop-del + .prop-ins.tight { margin-left: 0; }
+.prop-break { display: block; height: .8em; }
+.seg .prop-tag { position: static; margin-left: 10px; font-variant: normal; white-space: nowrap; }
+.prop-ins .chip.display { border-left: 2px solid var(--ai); }
+.prop-del .chip.display { opacity: .6; border-left: 2px dashed var(--faded); }
+
+.chat-change { margin: 16px 1px 8px; padding: 10px 12px 12px; border-radius: var(--r-m); box-shadow: 0 0 0 1px var(--hair); }
+.chat-card { display: flex; align-items: center; gap: 6px; }
+.chat-card b { color: var(--ai); }
+.chat-count { color: var(--faded); font-size: 12.5px; white-space: nowrap; }
+.chat-new { padding: 0 6px; border-radius: 8px; color: var(--ai); background: color-mix(in srgb, var(--ai) 14%, transparent); font-size: 11.5px; }
+#panel-chat .chat-card .chat-place { flex: 1 1 3em; min-width: 0; overflow: hidden; text-align: right; text-overflow: ellipsis; white-space: nowrap; font-size: 12.5px; }
+#panel-chat .chat-card .chat-step { min-width: 24px; min-height: 24px; padding: 0 6px; }
+.chat-why { margin-top: 6px; }
+.chat-checks { margin: 8px 0 10px; font-size: 13px; line-height: 1.55; }
+.chat-check { position: relative; padding-left: 20px; color: var(--faded); overflow-wrap: anywhere; }
+.chat-check::before { position: absolute; left: 2px; }
+.chat-check.ok { color: var(--ink); }
+.chat-check.ok::before { content: "\2713"; color: var(--ok); }
+.chat-check.bad { color: var(--critical); }
+.chat-check.bad::before { content: "!"; font-weight: 700; }
+.chat-decide, .chat-all { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.chat-all { margin: 0 1px 8px; }
+#panel-chat .chat-decide .chat-raw { background: none; box-shadow: none; color: var(--faded); }
+#panel-chat .chat-decide .chat-raw[aria-pressed=true] { color: var(--ink); }
+.chat-cells { margin-top: 8px; line-height: 1.6; overflow-wrap: anywhere; }
+#doc .prop-at { position: relative; }
+#doc .prop-at::before { content: ""; position: absolute; top: 0; bottom: 0; left: -10px; width: 3px; border-radius: 2px; background: var(--ai); pointer-events: none; }
+.chat-diff { margin-top: 8px; max-height: 22em; overflow: auto; }
+.chat-diff.raw { white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--font-code); font-size: 12px; }
+#panel-chat .chat-compare { display: block; margin: 0 0 14px; }
+#panel-chat .chat-write { display: block; box-sizing: border-box; width: 100%; margin-top: 8px; resize: none; font-family: var(--font-code); font-size: 12px; }
+/* words of the author that found no place in the last answer */
+.chat-lost { margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--hair); }
+.chat-lost pre { margin: 6px 0 8px; max-height: 180px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--font-code); font-size: 12px; }
+.chat-change:focus:not(:focus-visible) { outline: none; }

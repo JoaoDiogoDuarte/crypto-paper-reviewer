@@ -1,0 +1,61 @@
+% USENIX Security, after its 2026 template: a style on top of article, names
+% in \rm, the two required appendices before the references.
+\documentclass[letterpaper,twocolumn,10pt]{article}
+\usepackage{usenix}
+\usepackage{tikz}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\newtheorem{theorem}{Theorem}
+
+\begin{document}
+\date{}
+\title{\Large \bf Breaking Things:\\
+  An Example}
+
+\author{
+{\rm First N.\ Author}\\
+Institution One
+\and
+{\rm Second Author}\\
+Institution Two\\
+second@example.org
+% copy the following lines to add more authors
+% \and
+% {\rm Name}\\
+} % end author
+
+\maketitle
+
+\begin{abstract}
+We break things. Not more than 200 words.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+We cite~\cite{b,a} and use Theorem~\ref{thm:x}.
+\begin{theorem}\label{thm:x}
+It breaks.
+\end{theorem}
+\begin{proof}
+By Figure~\ref{fig:v}.
+\end{proof}
+\begin{figure}
+\begin{center}
+\begin{tikzpicture}
+  \draw[->] (0,0)--(1,1) node[right]{$u$};
+\end{tikzpicture}
+\end{center}
+\caption{\label{fig:v} A vector}
+\end{figure}
+
+\section*{Acknowledgments}
+We thank Dora Secret.
+
+\appendix
+\section*{Ethical Considerations}
+We told everyone.
+\section*{Open Science}
+All is open.
+
+\bibliographystyle{plainurl}
+\bibliography{refs}
+\end{document}

@@ -1,0 +1,67 @@
+:root { --ec-good: #2e7d4f; --ec-part: #7a6000; --ec-bad: #b3372b; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ec-good: #7cc79a; --ec-part: #d8bd5a; --ec-bad: #ef8a7e; } }
+:root[data-theme="dark"] { --ec-good: #7cc79a; --ec-part: #d8bd5a; --ec-bad: #ef8a7e; }
+#panel-easycrypt { font: 13px/1.45 system-ui, sans-serif; }
+#panel-easycrypt h3 { margin: 1.2em 0 .3em; font-size: 1em; color: var(--muted); font-weight: 600; }
+#panel-easycrypt code { font-size: .95em; overflow-wrap: anywhere; }
+.ec-quiet { color: var(--muted); margin: .3em 0; overflow-wrap: anywhere; }
+.ec-views, .ec-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .3em; margin: .4em 0; }
+.ec-views { margin-top: 0; }
+.ec-views button[aria-pressed="true"] { background: var(--ink); color: var(--ground); }
+.ec-bar select, .ec-folder select { max-width: 100%; min-width: 0; }
+.ec-folder button { padding: 0 .45em; font-size: .92em; }
+.ec-run { position: sticky; bottom: -.6em; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: .3em .5em; margin: .4em 0; padding: .4em .5em;
+  background: var(--chip); border-radius: 5px; font-variant-numeric: tabular-nums; }
+.ec-run[hidden] { display: none; }
+.ec-run span { flex: 1 1 100%; overflow-wrap: anywhere; }
+.ec-run progress { flex: 1; min-width: 0; height: .6em; accent-color: var(--accent); }
+
+.ec-row { display: flex; gap: .5em; width: 100%; text-align: left; background: none; border-color: transparent; padding: .35em .3em; }
+.ec-row:hover { background: var(--chip); }
+.ec-row[aria-expanded="true"] { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.ec-what { min-width: 0; flex: 1; }
+.ec-what > span { display: block; overflow-wrap: anywhere; }
+.ec-sub { color: var(--muted); font-size: .92em; }
+.ec-sign { display: inline-block; flex: none; width: 1.4em; text-align: center; font-weight: 700; color: var(--muted); }
+.ec-proved { color: var(--ec-good); }
+.ec-partly { color: var(--ec-part); }
+.ec-admitted, .ec-axiom, .ec-open, .ec-changed, .ec-missing { color: var(--dirty); }
+.ec-failed { color: var(--ec-bad); }
+.ec-detail { margin: .1em 0 1em .5em; padding-left: .7em; border-left: 2px solid var(--line); }
+.ec-part { margin: .5em 0 1em; }
+.ec-name code { display: block; font-weight: 600; }
+.ec-state { margin: .3em 0; }
+.ec-known { margin: .4em 0; padding-left: 1.1em; overflow-wrap: anywhere; }
+p.ec-known { padding: 0; }
+.ec-known li { margin: .2em 0; }
+.ec-code { margin: .3em 0; padding: .5em .6em; background: var(--chip); border-radius: 4px; white-space: pre-wrap; overflow-wrap: anywhere;
+  font: 12px/1.45 ui-monospace, "JetBrains Mono", monospace; font-variant-ligatures: none; max-height: 24em; overflow-y: auto; }
+.ec-section summary { cursor: pointer; color: var(--muted); }
+.ec-section ul { margin: .2em 0; padding-left: 1.2em; max-height: 14em; overflow: auto; }
+.ec-ax { margin-top: .5em; color: var(--muted); overflow-wrap: anywhere; }
+.ec-warn { margin: .5em 0; padding: .4em .6em; border-left: 3px solid var(--dirty); background: color-mix(in srgb, var(--dirty) 10%, transparent); overflow-wrap: anywhere; }
+.ec-warn button { display: block; margin-top: .4em; }
+.ec-lost { display: flex; align-items: center; justify-content: space-between; gap: .5em; margin: .3em 0; overflow-wrap: anywhere; }
+.ec-detail > input { width: 100%; box-sizing: border-box; }
+.ec-choices { max-height: 15em; overflow: auto; margin: .3em 0; border: 1px solid var(--line); border-radius: 4px; }
+.ec-choice { padding: .25em .5em; cursor: pointer; }
+.ec-choice code, .ec-choice span { display: block; }
+.ec-choice[aria-selected="true"] { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+.ec-title { border: 0; background: none; padding: 0; text-align: left; font-weight: 600; overflow-wrap: anywhere; }
+.ec-listing { padding-left: .6em; border-left: 3px solid transparent; }
+.ec-bad { border-left-color: var(--dirty); }
+.ec-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.ec-table th, .ec-table td { text-align: left; vertical-align: top; padding: .35em .4em .35em 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.ec-table .ec-title { font-weight: 400; }
+.ec-check { display: block; margin: .4em 0; }
+
+/* the sign beside a statement, in the margin of the page */
+.seg > .ec-mark { content-visibility: visible; contain: none; position: absolute; left: calc(100% + .25rem); top: 0; z-index: 2; width: 1.7em; padding: 0; user-select: none;
+  background: var(--bg); border: 1px solid currentColor; border-radius: 4px; font: 700 12px/1.6 system-ui, sans-serif; text-align: center; }
+.seg > .ec-mark::before { content: attr(data-mark); }
+.seg.boxwarn > .ec-mark { margin-top: 1.5em; }
+/* beside a panel the margin is narrow */
+@media (max-width: 1099px) { .seg > .ec-mark { left: calc(100% + 1px); width: 1.35em; } }
+@media print { .ec-mark { display: none; } }
+/* a statement not read yet: what stands below it is not there to be clicked */
+.ec-waits ~ *, .ec-part:has(> .ec-waits) ~ * { visibility: hidden; }

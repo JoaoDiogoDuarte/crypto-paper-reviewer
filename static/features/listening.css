@@ -1,0 +1,28 @@
+/* reading aloud: the player under Read, and the words at the foot */
+#player { left: 50%; right: auto; transform: translateX(-50%); }
+body.panel #player, body.pdfside #player { left: auto; right: 0; transform: none; }
+/* beside a panel in a narrow window: Read stands too far left for the whole player */
+@media (max-width: 959px) { body.panel #player, body.pdfside #player { position: fixed; top: 49px; left: 4px; right: auto; } }
+#player .i-go { display: none; fill: currentColor; }
+#player.paused .i-go { display: inline; }
+#player.paused .i-pause { display: none; }
+#player #pause { width: 88px; }
+#player #tts-state { width: 134px; overflow: hidden; text-align: center; text-overflow: ellipsis; }
+#ttsspeed { display: inline-flex; align-items: center; margin-right: 2px; border-radius: 14px; background: color-mix(in srgb, var(--ground) 14%, transparent); }
+#ttsspeed button { justify-content: center; width: 26px; padding: 0; font-size: 15px; }
+#ttsrate { width: 40px; text-align: center; font: 500 12.5px/1 var(--font-ui); font-variant-numeric: tabular-nums; }
+
+#said { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; box-sizing: border-box; height: 72px; padding: 6px 24px 0 var(--doc-x, 24px);
+  border-top: 1px solid var(--hair); background: var(--ground); font: 13.5px/19px var(--font-ui); }
+#said[hidden], body.sourcemode #said { display: none; }
+body.sidebar:not(.left-over) #said { left: var(--left-w); padding-left: calc(var(--doc-x, 24px) - var(--left-w)); }
+body.panel:not(.right-over) #said, body.pdfside #said { right: var(--right-w); }
+.said-head { display: flex; align-items: center; gap: 8px; height: 16px; max-width: var(--doc-w, 620px); font-size: 12px; line-height: 16px; color: var(--faded); }
+.said-where { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.said-go { flex: none; }
+.said-head .quiet { flex: none; min-height: 0; padding: 0 6px; font-size: 12px; line-height: 16px; }
+.said-words { max-width: var(--doc-w, 620px); height: 38px; margin: 0; overflow-y: auto; scrollbar-width: none; color: var(--ink); }
+.said-words.more::after { content: '…'; position: sticky; bottom: 0; display: block; width: fit-content; height: 19px; margin: -19px 0 0 auto; padding: 0 2px 0 26px; background: linear-gradient(to right, transparent, var(--ground) 20px); }
+body.listening #toasts { bottom: 86px; }
+html:has(> body.listening) { scroll-padding-bottom: 84px; }
+.said-head .said-back { margin-left: auto; }

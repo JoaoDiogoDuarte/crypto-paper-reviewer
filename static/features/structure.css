@@ -1,0 +1,14 @@
+/* Structure: the marks in the margin (structure.js) */
+#structure { position: absolute; top: 0; left: 0; width: 100%; height: 0; z-index: 3; }
+#structure[hidden], body.diffing #structure { display: none; }
+#structure .st-line { position: absolute; width: 1px; background: var(--edge); }
+#structure .st-mark { position: absolute; display: flex; flex-direction: column; align-items: flex-end; }
+#structure.at-right .st-mark { align-items: flex-start; }
+#structure.no-names .st-mark { display: none; }
+#structure button { display: block; max-width: 100%; min-height: 0; height: 15px; margin: 0; padding: 0 3px; border: 0; border-radius: 3px; background: none; box-shadow: none;
+  font: 11px/15px var(--font-code); color: var(--faded); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
+#structure .st-name { color: var(--ink); }
+#structure .st-mark.off .st-name { color: var(--faded); text-decoration: line-through; }
+#structure .st-mark.file .st-name { color: var(--salient); }
+#structure button:hover { background: var(--ground-2); color: var(--ink); }
+@media print { #structure { display: none; } }

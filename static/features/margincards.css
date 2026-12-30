@@ -1,0 +1,18 @@
+/* The comments beside the text (margincards.js) */
+#margin { position: absolute; top: 0; height: 0; z-index: 3; font: 13px/1.45 var(--font-ui); }
+#margin[hidden], body.diffing #margin { display: none; }
+#margin .co-card { position: absolute; left: 0; width: 100%; box-sizing: border-box; margin: 0; }
+#margin .card-head .when { font-size: 11.5px; }
+#margin .co-card:focus-visible { outline: 2px solid var(--salient); outline-offset: 2px; }
+#margin .co-more { position: absolute; left: 0; }
+/* many on one page: all but the chosen one are short */
+#margin.short .co-card:not(.co-open) { cursor: pointer; padding-block: 8px; }
+#margin.short .co-card:not(.co-open) :is(.co-reply, .co-acts, .co-small) { display: none; }
+#margin.short .co-card:not(.co-open) .co-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+#margin.short .co-card:not(.co-open)[data-more]::after { content: attr(data-more); color: var(--faded); font-size: 12px; }
+@media print { #margin { display: none; } }
+/* little room: Edit and Delete come in the place of the time */
+#margin .av { flex: none; }
+#margin .co-own { display: none; }
+#margin .co-card:is(:hover, :focus-within) .co-own { display: inline; }
+#margin .co-card:is(:hover, :focus-within) .co-own + .when { display: none; }

@@ -1,0 +1,37 @@
+\section{The Bound}\label{sec:bound}
+
+\begin{lemma}[Identical until bad]\label{lem:until}
+For every adversary $\A$, $\Adv{sw}{\A}\le\Pr[\G{0}^{\A}\text{ sets }\Bad]$.
+\end{lemma}
+\begin{proof}
+The games run the same code until $\Bad$ is set, so the claim follows from the fundamental lemma of game playing~\cite{BelRog06}.
+\end{proof}
+
+\begin{theorem}[Switching lemma]\label{thm:switch}
+Every adversary $\A$ that makes at most $q$ queries has $\Adv{sw}{\A}\le q(q-1)/2^{n+1}$.
+\end{theorem}
+\begin{proof}
+By \cref{lem:until} it suffices to bound the probability that $\G{0}$ sets $\Bad$.
+The $i$-th answer is uniform, and at most $i-1$ values came before it, so
+\begin{equation}\label{eq:union}
+  \Pr[\G{0}^{\A}\text{ sets }\Bad]\le\sum_{i=1}^{q}\frac{i-1}{2^n}=\frac{q(q-1)}{2^{n+1}}.
+\end{equation}
+\end{proof}
+
+\begin{table}[t]
+\caption{The bound of \cref{thm:switch}, rounded to a power of two.}\label{tab:values}
+\centering
+\begin{tabular}{@{}lcr@{}}
+\toprule
+Block length & Queries & Bound \\
+\midrule
+$n=64$ & $2^{24}$ & $2^{-17}$ \\
+$n=64$ & $2^{32}$ & $2^{-1}$ \\
+$n=128$ & $2^{32}$ & $2^{-65}$ \\
+$n=128$ & $2^{48}$ & $2^{-33}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:values} shows why a block length of $64$ bits is too short for a mode that encrypts much data under one key.
+The bound is tight up to a constant, since a collision among the answers tells the two games apart.

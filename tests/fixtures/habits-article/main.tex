@@ -1,0 +1,44 @@
+% Habits of real papers that a conversion meets: a class with options over
+% lines, package lists, author-year natbib, the abstract and the bibliography
+% in files of their own, \thanks, a page style.
+\documentclass[
+  a4paper,
+  10pt
+]{article}
+\usepackage{fullpage,times}
+\usepackage{amsmath,amsthm,hyperref,cleveref}
+\usepackage[round]{natbib}
+\usepackage[title]{appendix}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[inline]{enumitem}
+\usepackage{graphicx,color}
+\setcitestyle{aysep={,}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem*{claim}{Claim}
+\crefname{thm}{Theorem}{Theorems}
+\crefname{lem}{Lemma}{Lemmas}
+\pagestyle{plain}
+\title{A Title with a Note\thanks{Work done at \emph{Secretlab}.}\\ on Two Lines}
+\author{Ann One\thanks{Supported by Secretgrant.} \and Bo Two}
+
+\begin{document}
+\maketitle
+\input{sections/abstract}
+\section{Introduction}\label{sec:i}
+We follow \citet*{ot} and \citep[Sec.~2]{ot}, by \citeauthor{ot} in \citeyear{ot}; see \cref{t:a,l:b} and \Cref{sec:i}.
+\begin{thm}\label{t:a}
+It holds.
+\end{thm}
+\begin{lem}\label{l:b}
+It holds too.
+\end{lem}
+\begin{claim}
+And this.
+\end{claim}
+\begin{enumerate*}[label=(\roman*)]
+\item one
+\item two
+\end{enumerate*}
+\input{sections/end}
+\end{document}

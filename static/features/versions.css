@@ -1,0 +1,39 @@
+/* the parts this version leaves out, hidden (features/versions.js); the diff
+   shows everything, since a change may be in one */
+body.hideleft:not(.diffing) #doc .offhide, body.hideleft:not(.diffing) #doc .offtext { display: none; }
+body.hideleft:not(.diffing) #doc .chip.hidden.offmark { cursor: pointer; }
+body.hideleft:not(.diffing) #doc .chip.hidden.offmark.offclosed::after { content: "⋯ " attr(data-off); }
+body.hideleft:not(.diffing) #doc .chip.hidden.offmark.offshown::after { content: "not in the PDF · hide"; }
+body.hideleft:not(.diffing) #doc .chip.hidden.offmark:hover::after, body.hideleft:not(.diffing) #doc .chip.hidden.offmark:focus-visible::after { color: var(--accent); border-color: var(--accent); }
+body.hideleft:not(.diffing) #doc .chip.hidden.offmark:focus-visible { outline: none; }
+
+#panel-versions, #vermenu { font-family: var(--font-ui); }
+#panel-versions .ver-part { margin: 0 0 1.1em; }
+#panel-versions p { margin: .4em 0; line-height: 1.4; }
+#panel-versions code { font-size: 12px; overflow-wrap: anywhere; }
+#panel-versions .ver-row { display: flex; align-items: center; justify-content: space-between; gap: .6em; margin: .3em 0; flex-wrap: wrap; }
+#panel-versions .ver-choice { display: inline-flex; gap: .25em; flex-wrap: wrap; }
+#panel-versions select { display: block; margin: 0 0 .4em; max-width: 100%; }
+#panel-versions .ver-hide { display: flex; gap: .4em; align-items: baseline; margin-top: .5em; }
+#panel-versions .ver-list { width: 100%; border-collapse: collapse; margin-bottom: .5em; }
+#panel-versions .ver-list th { text-align: left; font-weight: normal; font-size: 12px; color: var(--muted); }
+#panel-versions .ver-list td { padding: .2em .35em .2em 0; border-top: 1px solid var(--line, #8884); vertical-align: middle; }
+#panel-versions .ver-list td:nth-child(3), #panel-versions .ver-list th:nth-child(3) { text-align: right; padding-right: .8em; font-variant-numeric: tabular-nums; }
+#panel-versions .ver-list tr.now td:nth-child(2) { font-weight: 600; }
+#panel-versions .ver-list tr.now .small { font-weight: normal; }
+#panel-versions .ver-list td.ver-bad { border-top: 0; font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+#panel-versions .ver-ref { display: block; width: 100%; text-align: left; white-space: normal; margin: .25em 0; line-height: 1.4; }
+#panel-versions form { display: flex; gap: .4em; margin-top: .4em; }
+#panel-versions form input { flex: 1; min-width: 0; }
+
+#vermenu { position: fixed; z-index: 60; display: flex; flex-direction: column; padding: .3em; background: var(--card); color: var(--fg, inherit);
+  border: 0; border-radius: var(--r-m); box-shadow: var(--float); font-size: 13px; }
+#vermenu button { display: flex; justify-content: space-between; gap: 1.6em; text-align: left; border: 0; background: none; padding: .35em .6em; }
+#vermenu button:hover, #vermenu button:focus-visible { background: color-mix(in srgb, var(--accent) 18%, transparent); }
+#vermenu kbd { font-size: 11px; color: var(--muted); }
+@media print { body.hideleft:not(.diffing) #doc .chip.hidden.offmark { display: none; } #vermenu { display: none; } }
+
+/* \iffull, \else and \fi while the cursor is in their block: a faint sign, so
+   that what Backspace meets there can be seen */
+#doc .para:focus .chip.hidden[data-cond]:not(.offmark) { display: inline-block; width: 3px; height: .85em; margin: 0 1px; vertical-align: -.08em; border-radius: 1px;
+  background: color-mix(in srgb, var(--accent) 45%, transparent); }

@@ -1,0 +1,34 @@
+/* Games on the page (games.js): the same rows while one writes and after. */
+.seg.writing > div:first-child > :not(.figpage):not(.caption) { display: none; }
+.figpage { text-align: left; }
+.figpage #fv-body { padding: 0; overflow: visible; }
+.figpage .games-layout, .figpage .game-actions { display: none; }
+.figpage .games-grid, .game-preview { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 10px; margin: 0; padding: 0; border: 0; background: none; }
+.figpage .games-grid > *, .game-preview > * { flex: 0 1 auto; min-width: min(17em, 100%); }
+.figpage .game, .game-preview .game { box-sizing: border-box; min-width: min(17em, 100%); max-width: 100%; margin: 0; padding: 9px 12px 8px; background: var(--card); border: 1px solid var(--hair); border-radius: 10px; box-shadow: none; text-align: left; }
+.figpage .game-title, .game-preview .game-title { margin: 0 0 4px; padding: 0; border: 0; color: var(--result); font: 600 16px/1.5 var(--font-text); }
+.figpage .gline, .game-preview .gline { min-height: 26px; line-height: 26px; padding: 0 6px; margin: 0 -6px; border-radius: 6px; align-items: center; cursor: text; }
+.figpage .gline .gno, .game-preview .gline .gno { width: 1.6em; }
+.figpage .gline.edited .gno, .game-preview .gline.edited .gno { color: var(--muted); }
+#doc .figpage .gline.edited { box-shadow: none; }
+#doc .figpage .gline.edited::before, #doc .figpage .gline.edited::after { display: none; }
+.figpage .gline.editing { background: color-mix(in srgb, var(--salient) 12%, transparent); }
+.figpage .gsrc { font: 13px/20px "Fira Mono", ui-monospace, "DejaVu Sans Mono", monospace; min-height: 20px !important; field-sizing: content; min-width: 0; max-width: 100%; background: none; }
+#doc .figpage .gsrc:focus { outline: none; box-shadow: none; border: 0; }
+.figpage #fv-foot { box-sizing: border-box; height: 30px; padding: 0; border: 0; background: none; gap: .8em; font-size: 13px; }
+/* (as wide as its game, wider only for a long line) */
+.figpage #fv-foot.under { width: fit-content; }
+.figpage #fv-foot.under.flip { flex-direction: row-reverse; justify-content: flex-end; gap: 10px; }
+/* the line as the PDF has it, in the colour of the line being written, and named: it is no line of its own */
+.figpage #gf-show:not(.small, .bad) { align-self: center; padding: 0 8px; border-radius: 6px; background: color-mix(in srgb, var(--salient) 12%, transparent); }
+.figpage #gf-show:not(.small, .bad)::before { content: "Preview"; flex: none; margin-right: .4em; color: var(--muted); font: 12px var(--font-ui); }
+.figpage #gf-tools select { width: 7em; }
+/* the place of the strip under the games stays: the text below does not move */
+.seg.figure .game-preview { margin-bottom: 30px; }
+.game-preview + .stale-note { display: none; }
+
+/* a figure with the focus, after Esc */
+#doc .seg.figfocus { outline: 2px solid var(--salient); outline-offset: 4px; border-radius: 10px; }
+#doc .seg.figure .caption > [contenteditable]:empty::before, #doc .seg.table .caption > [contenteditable]:empty::before { content: "Write a caption"; color: var(--faded); }
+#doc .seg.figure .caption > [contenteditable]:empty, #doc .seg.table .caption > [contenteditable]:empty { display: inline-block; min-width: 8em; text-align: left; }
+#typelist.gamepkg { max-width: min(30em, calc(100vw - 16px)); }

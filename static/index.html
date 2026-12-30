@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="token" content="__TOKEN__">
+<title>Crypto Paper Reviewer</title>
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/vendor/katex/katex.min.css">
+<script src="/static/vendor/katex/katex.min.js"></script>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/frame.css">
+<link rel="stylesheet" href="/static/dialogs.css">
+</head>
+<body>
+<a class="skiplink" href="#doc" id="skiplink">Skip to the paper</a>
+<!-- One sticky block holds every bar: nothing can scroll between them. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-sect" viewBox="3 0 10 16" fill="currentColor"><path d="M12.94 8.87C12.94 7.15 11.52 5.89 9.84 5.33L7.76 4.68C6.86 4.38 5.85 4.03 5.85 3.15C5.85 2.08 6.87 1.35 8 1.35C8.78 1.35 9.58 1.56 10.06 1.97C9.59 2.08 9.23 2.51 9.23 3.03C9.23 3.64 9.71 4.12 10.32 4.12C10.93 4.12 11.41 3.64 11.41 3.03C11.41 1.28 9.82 0 8 0C5.99 0 4.16 1.26 4.16 3.15C4.16 3.81 4.38 4.4 4.74 4.9C3.77 5.32 3.06 6.11 3.06 7.13C3.06 8.85 4.48 10.11 6.16 10.67L8.24 11.32C9.14 11.62 10.15 11.97 10.15 12.85C10.15 13.92 9.13 14.65 8 14.65C7.22 14.65 6.42 14.44 5.94 14.03C6.41 13.92 6.77 13.49 6.77 12.97C6.77 12.36 6.29 11.88 5.68 11.88C5.07 11.88 4.59 12.36 4.59 12.97C4.59 14.72 6.18 16 8 16C10.01 16 11.84 14.74 11.84 12.85C11.84 12.21 11.62 11.62 11.26 11.1C12.23 10.7 12.94 9.9 12.94 8.87ZM11.03 8.87C11.03 9.44 10.87 10.01 10.55 10.35C10.06 9.96 9.47 9.65 8.85 9.44L6.77 8.78C5.89 8.5 4.97 8.02 4.97 7.13C4.97 6.58 5.13 5.99 5.45 5.66C5.94 6.06 6.53 6.35 7.15 6.56L9.23 7.22C10.11 7.5 11.03 7.98 11.03 8.87Z"/></symbol><symbol id="i-open" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1.75 4.25a1 1 0 0 1 1-1h3.2l1.5 1.5h5.8a1 1 0 0 1 1 1v6.5a1 1 0 0 1-1 1H2.75a1 1 0 0 1-1-1z"/></symbol><symbol id="i-save" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v7.5M4.75 6.5 8 9.75l3.25-3.25M2.5 11v1.75c0 .55.45 1 1 1h9c.55 0 1-.45 1-1V11"/></symbol><symbol id="i-history" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 8.6A5.5 5.5 0 1 0 4.1 4.1M2.4 2.2v2.6H5M8 5v3.2l2 1.3"/></symbol><symbol id="i-reload" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.7 2.2v2.6h-2.6"/></symbol><symbol id="i-pdf" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 1.75h5.25l3 3v9.5H4zM9 1.75v3.25h3.25M6 9h4M6 11.5h3"/></symbol><symbol id="i-build" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.75 13.25 8.5 7.5M7 4.25l2.5-2 4.25 4.25-2 2.5z"/></symbol><symbol id="i-clean" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.25 9.2 6.8l4.55 1.2L9.2 9.2 8 13.75 6.8 9.2 2.25 8 6.8 6.8z"/></symbol><symbol id="i-columns" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="1.5"/><path d="M8 2.75v10.5"/></symbol><symbol id="i-paper" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 2.25l3.25 3.25L6 13.25H2.75V10zM9 3.75 12.25 7"/></symbol><symbol id="i-keys" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="4" width="13" height="8" rx="1.5"/><path d="M4 6.6h.01M6.6 6.6h.01M9.4 6.6h.01M12 6.6h.01M5 9.5h6"/></symbol><symbol id="i-auto" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="5.75"/><path d="M8 2.25a5.75 5.75 0 0 1 0 11.5z" fill="currentColor"/></symbol><symbol id="i-light" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.75"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.06 1.06M11.54 11.54l1.06 1.06M3.4 12.6l1.06-1.06M11.54 4.46l1.06-1.06"/></symbol><symbol id="i-dark" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13.25 9.6A5.75 5.75 0 1 1 6.4 2.75a4.6 4.6 0 0 0 6.85 6.85z"/></symbol><symbol id="i-cb" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 8s2.5-4.5 6.5-4.5S14.5 8 14.5 8s-2.5 4.5-6.5 4.5S1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/></symbol><symbol id="i-help" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M6.3 6.3a1.8 1.8 0 1 1 2.5 1.7c-.5.2-.8.6-.8 1.1v.3M8 11.3h.01"/></symbol><symbol id="i-find" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="4.25"/><path d="M10.2 10.2l3.3 3.3"/></symbol><symbol id="i-undo" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h5.5a3 3 0 0 1 0 6H7M6.75 4.25 4.5 6.5l2.25 2.25"/></symbol><symbol id="i-redo" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11.5 6.5H6a3 3 0 0 0 0 6h3M9.25 4.25 11.5 6.5 9.25 8.75"/></symbol><symbol id="i-split" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="4.25" cy="4.5" r="1.75"/><circle cx="4.25" cy="11.5" r="1.75"/><path d="M5.8 5.4 13.5 11.5M5.8 10.6 13.5 4.5"/></symbol><symbol id="i-warn" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5 14.25 13.25H1.75z"/><path d="M8 6.5v3.25M8 11.6h.01"/></symbol><symbol id="i-files" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 2.25h4.25l2.5 2.5v7H5.5z"/><path d="M9.75 2.25v2.5h2.5M3.75 5v8.75h6"/></symbol><symbol id="i-up" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V3.5M4 7.5l4-4 4 4"/></symbol><symbol id="i-folder" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1.75 4.25a1 1 0 0 1 1-1h3.2l1.5 1.5h5.8a1 1 0 0 1 1 1v6.5a1 1 0 0 1-1 1H2.75a1 1 0 0 1-1-1z"/></symbol><symbol id="i-close" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l8 8M12 4l-8 8"/></symbol><symbol id="i-prev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5 5.5 8l4.5 4.5"/></symbol><symbol id="i-next" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5 10.5 8 6 12.5"/></symbol><symbol id="i-back" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8H3.5M7.5 4 3.5 8l4 4"/></symbol><symbol id="i-fwd" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h9.5M8.5 4l4 4-4 4"/></symbol><symbol id="i-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5 8 10l3.5-3.5"/></symbol><symbol id="i-menu" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.75 4.25h10.5M2.75 8h10.5M2.75 11.75h10.5"/></symbol><symbol id="i-more" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h.01M8 8h.01M12.5 8h.01" stroke-width="2.2"/></symbol><symbol id="i-heading" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 3v10M10.5 3v10M3.5 8h7"/></symbol><symbol id="i-bold" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h3.6a2.4 2.4 0 0 1 0 4.8H5zM5 7.8h4.3a2.6 2.6 0 0 1 0 5.2H5z" stroke-width="1.7"/></symbol><symbol id="i-italic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 3h5M3.5 13h5M10 3 6 13"/></symbol><symbol id="i-mono" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5V3.25h9V5M8 3.25v9.5M6 12.75h4"/></symbol><symbol id="i-math" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.25H4.25L8.75 8l-4.5 4.75H12"/></symbol><symbol id="i-display" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2.75h12M2 13.25h12M5.5 5.5l5 5M10.5 5.5l-5 5"/></symbol><symbol id="i-cite" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5c1.6-.7 2.6-2.1 2.6-4V5.5H3V8h2.6M9.4 11.5c1.6-.7 2.6-2.1 2.6-4V5.5H9.4V8H12"/></symbol><symbol id="i-ref" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l3-3M7 4.75l1-1a2.5 2.5 0 0 1 3.55 3.55l-1 1M9 11.25l-1 1a2.5 2.5 0 0 1-3.55-3.55l1-1"/></symbol><symbol id="i-latex" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.75c-1.4 0-2 .6-2 1.9v1.6c0 .9-.5 1.5-1.5 1.75 1 .25 1.5.85 1.5 1.75v1.6c0 1.3.6 1.9 2 1.9M10 2.75c1.4 0 2 .6 2 1.9v1.6c0 .9.5 1.5 1.5 1.75-1 .25-1.5.85-1.5 1.75v1.6c0 1.3-.6 1.9-2 1.9"/></symbol><symbol id="i-footnote" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8.5h7M2.5 12h9M12 2.75v4.5M10.9 3.8 12 2.75"/></symbol><symbol id="i-list" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 4.5h7M6.5 8h7M6.5 11.5h7"/><circle cx="3.25" cy="4.5" r=".8" fill="currentColor" stroke="none"/><circle cx="3.25" cy="8" r=".8" fill="currentColor" stroke="none"/><circle cx="3.25" cy="11.5" r=".8" fill="currentColor" stroke="none"/></symbol><symbol id="i-olist" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5h6.5M7 8h6.5M7 11.5h6.5M2.75 3.25 3.6 2.9v3.1M2.6 9.4a1 1 0 1 1 1.6.8L2.6 12.3h1.9" stroke-width="1.2"/></symbol><symbol id="i-diff" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.75v6M5 5.75h6M5 12.75h6"/></symbol><symbol id="i-source" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5.25 4.5 1.75 8l3.5 3.5M10.75 4.5 14.25 8l-3.5 3.5M9.25 2.75l-2.5 10.5"/></symbol><symbol id="i-structure" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2.75H3v10.5h2M11 2.75h2v10.5h-2M6.25 6h3.5M6.25 10h3.5"/></symbol><symbol id="i-toc" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="1.5"/><path d="M5.5 2.75v10.5M7.75 5.5h4M7.75 8h4M7.75 10.5h2.5"/></symbol></svg>
+<div id="chrome">
+<header id="bar">
+  <button id="menubtn" class="logo" data-pop="mainmenu" title="Menu: open, new paper, build, submission, settings, help (Ctrl+Alt+M)" aria-label="Main menu"><svg class="sect" aria-hidden="true"><use href="#i-sect"/></svg><svg class="chev" viewBox=".5 0 7 8" aria-hidden="true"><path d="M1.5 3 4 5.5 6.5 3"/></svg></button>
+  <span id="title-wrap"><span id="title">Crypto Paper Reviewer</span><button id="docsbtn" data-pop="docsmenu" hidden><span></span><svg class="chev" viewBox=".5 0 7 8" aria-hidden="true"><path d="M1.5 3 4 5.5 6.5 3"/></svg></button><span id="here" title="The section you are in"></span></span>
+  <button id="searchbtn" title="Search the paper, or find any command by its name. Alt+X"><svg class="ic" aria-hidden="true"><use href="#i-find"/></svg><span class="long">Search or command</span><span class="short">Search</span><kbd>Alt+X</kbd></button>
+  <span class="spacer"></span>
+  <span id="views" role="radiogroup" aria-label="How the text is shown">
+    <button id="view-continuous" role="radio" aria-checked="true" title="Show the text as one long page, with a thin line where the PDF starts a new page. Ctrl+Alt+Shift+L">Continuous</button>
+    <button id="view-pages" role="radio" aria-checked="false" title="Show the text on separate sheets, close to the pages of the PDF. Ctrl+Alt+Shift+L">Pages</button>
+    <button id="view-pdf" role="radio" aria-checked="false" title="Show the PDF that LaTeX made. Ctrl+Alt+D">PDF</button>
+  </span>
+  <span id="words-row">
+    <span class="group" id="ttsbar">
+      <button id="play" title="Read the paper aloud, from the sentence at the cursor. Alt+R"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6v4H5l3.5 3V3L5 6z"/><path d="M11 5.8a3 3 0 0 1 0 4.4M12.9 3.8a6 6 0 0 1 0 8.4"/></svg><span>Read aloud</span></button>
+      <span id="player" role="group" aria-label="Reading aloud">
+        <button id="tts-prev" aria-label="Previous sentence" title="Previous sentence (Ctrl+Alt+Left)"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3.5v9M12.5 3.5 6.5 8l6 4.5z"/></svg></button>
+        <button id="pause" aria-label="Pause or resume reading" title="Pause or go on (Alt+P)"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M5.5 3.5v9M10.5 3.5v9"/><path class="i-go" d="M5 3.2 12.5 8 5 12.8z"/></svg><span class="label">Pause</span></button>
+        <button id="tts-next" aria-label="Next sentence" title="Next sentence (Ctrl+Alt+Right)"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M12 3.5v9M3.5 3.5l6 4.5-6 4.5z"/></svg></button>
+        <button id="stop" aria-label="Stop reading" title="Stop (Alt+S)"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4h8v8H4z"/></svg><span>Stop</span></button>
+        <span id="tts-state" aria-live="polite">Ready</span>
+        <span id="ttsspeed" role="group" aria-label="Speed"><button id="ttsslower" aria-label="Slower" title="Slower">−</button><output id="ttsrate">1×</output><button id="ttsfaster" aria-label="Faster" title="Faster">+</button></span>
+        <button id="ttsopts" title="The voice, and how things are said (Ctrl+Alt+U)">Voice</button>
+      </span>
+    </span>
+    <button id="reviewbtn" title="Show the comments, what the checks found, and build errors. F8 goes to the next"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4.2l1.3 1.3L5.6 3M2 10.7l1.3 1.3 2.3-2.5M8.2 4.5H14M8.2 11H14"/></svg><span>Review</span><span id="reviewcount"></span></button>
+    <button id="chatbtn" title="Ask an AI assistant about the paper; you accept or reject each change it suggests. Alt+C"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.2 3h11.6v8H7.6l-3 2.6V11H2.2z"/></svg><span>AI chat</span></button>
+    <button id="structbtn" title="Show in the margin where theorems, lists and other environments start and end, and the labels. Ctrl+Alt+I" aria-pressed="false"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2 14 5.4 8 8.6 2 5.4zM2 8.3l6 3.2 6-3.2M2 11l6 3.2 6-3.2"/></svg><span>Structure</span></button>
+    <button id="sourcebtn" title="Show the LaTeX of the paper at this line. Ctrl+Alt+E" aria-pressed="false"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.8 4.4 1.5 8l3.3 3.6M11.2 4.4 14.5 8l-3.3 3.6M9.2 3.2 6.8 12.8"/></svg><span>LaTeX</span></button>
+  </span>
+  <button id="people" data-pop="peoplemenu" title="Co-authors: what changed since you last read, comments" aria-label="Co-authors" hidden></button>
+  <button id="save" title="Write your edits to the .tex files, then build the PDF. Git is not touched. Ctrl+S">Saved</button>
+  <div class="popover menu" id="dirtymenu" hidden role="menu" aria-label="Not saved yet"></div>
+  <div class="popover menu" id="docsmenu" hidden role="menu"></div>
+  <div class="popover menu" id="mainmenu" hidden role="menu">
+    <label class="menurow" id="mainrow" hidden><span class="menulabel">Document</span><select id="mainsel" title="Document of this project"></select></label>
+    <button id="openbtn" data-act="open" title="Open a paper from its folder">Open…<kbd></kbd></button>
+    <button id="newpaperbtn" title="A new paper: title, venue, folder">New paper…</button>
+    <button id="paperbtn" data-act="paper" title="The paper in the format of another venue: which one, and the title, authors and abstract it gets there">Convert to another venue…<kbd></kbd></button>
+    <hr>
+    <button id="rebuildbtn" data-act="build" title="Run LaTeX now">Build the PDF<kbd></kbd></button>
+    <span id="submitslot"></span>
+    <div id="featuremenu" role="group" aria-label="More"></div>
+    <hr>
+    <button id="settingsbtn" title="Reading aloud, chat, look, keys, co-authors, this paper">Settings…</button>
+    <button id="keysbtn" data-act="keys" title="Every key, and a way to change it">Keys…<kbd></kbd></button>
+    <button id="help" data-act="help" title="How to write, revise and read aloud here">Help<kbd></kbd></button>
+  </div>
+  <div class="popover menu" id="peoplemenu" hidden role="menu"></div>
+</header>
+<div id="findbar" hidden>
+  <input id="find-q" placeholder="Find (hello $x$ finds maths too)" spellcheck="false" title="Text, and maths between $…$: $x$ finds formulas with the token x, $=x$ the formula x, $$ any formula">
+  <input id="find-r" placeholder="Replace with" spellcheck="false">
+  <label title="Regular expression"><input type="checkbox" id="find-re"> .*</label>
+  <label title="Match case"><input type="checkbox" id="find-case"> Aa</label>
+  <label title="Whole words"><input type="checkbox" id="find-word"> Word</label>
+  <label title="Literal text and $maths$: on when the query has a $"><input type="checkbox" id="find-lit"> $x$</label>
+  <label title="Search all files of the paper, and replace in all of them" hidden><input type="checkbox" id="find-files"> All files</label>
+  <span id="find-count"></span>
+  <button id="find-prev" title="Previous (Shift+Enter)" aria-label="Previous match"><svg class="ic" aria-hidden="true"><use href="#i-prev"/></svg> Prev</button>
+  <button id="find-next" title="Next (Enter)" aria-label="Next match"><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg> Next</button>
+  <button id="find-one" title="Replace this match and go to the next (Enter in the replacement)"><i>⇄</i> Replace</button>
+  <button id="find-all" title="Replace every match (Ctrl+Enter in the replacement)"><i>⇉</i> All</button>
+  <button id="find-close" title="Close (Esc)" aria-label="Close find"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg> Close</button>
+  <span class="small" id="find-note">maths between $…$; other LaTeX chips are not searched</span>
+  <div id="find-list" role="listbox" aria-label="Matches" hidden></div>
+  <div id="find-left" hidden></div>
+</div>
+<div id="diffbar" role="toolbar" aria-label="Changes" hidden>
+  <b>Changes</b>
+  <select id="diffbase" title="Compare with" aria-label="Compare with">
+    <option value="save">since the last save</option>
+    <option value="session">since the editor opened</option>
+    <option value="head">since the last commit</option>
+    <optgroup label="Since an earlier commit" id="diffcommits"></optgroup>
+  </select>
+  <span id="diffnav" hidden><button id="diffprev" title="Previous change (Ctrl+Alt+[)" aria-label="Previous change"><svg class="ic" aria-hidden="true"><use href="#i-prev"/></svg> Prev</button><span id="diffcount"></span><button id="diffnext" title="Next change (Ctrl+Alt+])" aria-label="Next change"><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg> Next</button><button id="diffreload" title="Read the Git commits again and compare anew (after a commit made outside the editor)" aria-label="Reload commits"><svg class="ic" aria-hidden="true"><use href="#i-reload"/></svg></button></span>
+  <span class="small" id="diffhint">Click a block to edit it. Revert puts a block back.</span>
+  <button id="diffleave" title="Leave the changes view (Esc, or Ctrl+Alt+V)">Done</button>
+</div>
+<div id="banner" hidden></div>
+</div>
+<div id="toasts" aria-live="polite"></div>
+<div id="external" class="dlg" hidden role="dialog" aria-labelledby="external-title">
+  <b id="external-title">Files changed outside the editor</b>
+  <div id="external-files"></div>
+  <div id="external-count" role="status"></div>
+  <div id="external-why" role="status" hidden></div>
+  <div id="external-preview" hidden></div>
+  <div class="external-actions external-answers">
+    <button id="external-merge" aria-describedby="external-merge-says">Merge<kbd>M</kbd></button><span id="external-merge-says"></span>
+    <button id="external-overwrite" aria-describedby="external-overwrite-says">Keep mine<kbd>O</kbd></button><span id="external-overwrite-says"></span>
+    <button id="external-reload" aria-describedby="external-reload-says">Take the one on disk<kbd>R</kbd></button><span id="external-reload-says"></span>
+    <button id="external-backup" aria-describedby="external-backup-says">Take it, back up mine<kbd>B</kbd></button><span id="external-backup-says"></span>
+    <button id="external-later" aria-describedby="external-later-says">Later<kbd>Esc</kbd></button><span id="external-later-says"></span>
+  </div>
+</div>
+<div id="whichkey" hidden role="status" aria-live="polite"></div>
+<div id="askbox" class="dlg" hidden role="dialog" aria-labelledby="ask-title">
+  <b id="ask-title"></b>
+  <div id="ask-text"></div>
+  <input id="ask-field" hidden spellcheck="false" autocomplete="off" aria-labelledby="ask-title">
+  <label id="ask-option" hidden><input type="checkbox" id="ask-check"> <span id="ask-check-label"></span></label>
+  <div class="external-actions" id="ask-actions"></div>
+</div>
+<div id="openbox" class="dlg" role="dialog" aria-modal="true" aria-labelledby="open-title" hidden>
+  <header class="start-head"><span class="start-mark" aria-hidden="true"><svg class="sect"><use href="#i-sect"/></svg></span><div><b class="start-name">Crypto Paper Reviewer</b>
+    <p>Write a LaTeX paper on the page as it will look. Your files stay on this computer.</p></div></header>
+  <b id="open-title">Open a paper</b>
+  <div class="open-cards external-actions">
+    <button id="open-new" class="open-card"><span data-ic="new"></span><b>New paper</b><span>Title, venue, and start writing</span></button>
+    <button id="open-system" class="open-card"><span data-ic="folder"></span><b>Open a folder…</b><span>One that has the .tex files of a paper</span></button>
+    <button id="open-pdfcard" class="open-card"><span data-ic="review"></span><b>Review a PDF…</b><span>Read a submission and write the report</span></button>
+  </div>
+  <div id="open-typed" hidden>
+    <label for="open-folder">Folder of the paper</label>
+    <span class="new-row"><input id="open-folder" spellcheck="false" autocomplete="off" placeholder="~/papers/my-paper"><button id="open-folder-go" class="primary">Open</button></span>
+    <span class="small" id="open-folder-say" role="status">Type or paste its place: this computer has no window to choose a folder with.</span>
+  </div>
+  <div id="open-mainrow" hidden>
+    <span id="open-mainsay">This folder is a paper:</span>
+    <span id="open-mains"></span>
+    <select id="open-main" hidden aria-hidden="true" tabindex="-1"></select>
+    <button id="open-confirm" hidden tabindex="-1">Open</button>
+  </div>
+  <div id="open-recent-wrap"><div class="open-sub">Recent papers</div><div id="open-recent" role="list"></div></div>
+  <div id="open-hint" class="small"><kbd>1</kbd> to <kbd>9</kbd> opens a paper. <kbd>Delete</kbd> takes it off this list; its files stay.</div>
+  <div id="open-example"><span>New here?</span> <button id="open-example-go" class="quiet">Look at an example paper</button> <span>A copy of your own, to try anything in.</span></div>
+  <button id="open-cancel" hidden tabindex="-1">Cancel</button>
+</div>
+<div id="newbox" class="dlg" role="dialog" aria-modal="true" aria-labelledby="new-title" hidden>
+  <b id="new-title">New paper</b>
+  <label class="field" for="new-ptitle">Title</label>
+  <input id="new-ptitle" class="big" autocomplete="off" placeholder="A working title will do">
+  <label class="field" for="new-venue-q">Venue</label>
+  <span class="combo new-row"><input id="new-venue-q" class="big" role="combobox" aria-expanded="false" aria-controls="new-venue-list" aria-autocomplete="list" autocomplete="off" spellcheck="false">
+    <select id="new-venue" hidden aria-hidden="true" tabindex="-1"></select>
+    <span id="new-venue-list" class="row-list" role="listbox" hidden></span></span>
+  <label class="switchline"><input type="checkbox" id="new-anon" class="toggle"> <span>Anonymous, for double-blind review</span></label>
+  <div id="new-where" class="small"></div>
+  <div id="new-more" hidden>
+    <label class="field" for="new-parent">In the folder</label>
+    <span class="new-row"><input id="new-parent" spellcheck="false" autocomplete="off"><button id="new-pick">Choose…</button></span>
+    <label class="field" for="new-name">Name of its own folder</label>
+    <span class="new-row"><input id="new-name" spellcheck="false" autocomplete="off" placeholder="my-paper"></span>
+    <span class="field">Bibliography of the IACR (cryptobib)</span>
+    <span class="new-col" role="radiogroup" aria-label="cryptobib">
+      <label><input type="radio" name="new-cb" value="submodule" checked> <span>Add it, as a Git submodule <span class="small">(makes a Git repository if there is none)</span></span></label>
+      <label><input type="radio" name="new-cb" value="clone"> <span>Add it, as a plain copy</span></label>
+      <label><input type="radio" name="new-cb" value="none"> <span>Leave it out</span></label>
+    </span>
+  </div>
+  <div id="new-status" role="status"></div>
+  <div class="external-actions">
+    <button id="new-create" class="primary">Create and write<kbd>Enter</kbd></button>
+    <button id="new-cancel">Cancel</button>
+  </div>
+</div>
+<aside id="diffmap" aria-label="Changed blocks in document" hidden><div id="diffmap-viewport"></div></aside>
+<aside id="sidebar" hidden aria-label="Contents, results, files and history">
+  <div class="sb-tabs" role="tablist">
+    <button id="sb-tab-contents" role="tab" aria-selected="true" data-tab="contents">Contents</button>
+    <button id="sb-tab-results" role="tab" aria-selected="false" data-tab="results">Results</button>
+    <button id="sb-tab-files" role="tab" aria-selected="false" data-tab="files">Files</button>
+    <button id="sb-tab-history" role="tab" aria-selected="false" data-tab="history">History</button>
+  </div>
+  <input id="sb-filter" placeholder="Type to filter" title="Words in any order; the arrows and Enter go to a line" spellcheck="false" autocomplete="off" aria-label="Filter">
+  <div id="sb-list" role="listbox" aria-label="Contents"></div>
+  <div id="sb-hist" class="sb-acts" hidden><button id="diffbtn" title="In the text, since the last save or a commit (Ctrl+Alt+V)" aria-pressed="false">Show what changed</button><button id="historybtn" title="Every save, with the text it replaced (Ctrl+Alt+Y)">Compare and restore</button></div>
+  <div id="sb-pane" hidden></div>
+</aside>
+<div id="sub"><span id="where" title="The main file being edited"></span><button id="dirty" data-pop="dirtymenu" title="Which files wait to be saved, and what changed in them"></button><span id="words"></span><span id="pages"></span><span id="build" aria-live="polite"></span><span id="navs"><button id="navback" title="Back to where you were (Alt+←)" aria-label="Back to where you were" disabled>←</button><button id="navfwd" title="Forward again (Alt+→)" aria-label="Forward again" disabled>→</button></span></div>
+<main id="doc" lang="en-GB" spellcheck="true" tabindex="-1" aria-label="The paper"></main>
+<aside id="drawer" role="dialog" aria-labelledby="drawer-title" hidden>
+  <div class="drawer-head">
+    <span id="drawer-title">Edit LaTeX</span>
+    <span class="spacer"></span>
+    <span id="drawer-hint" class="small"></span>
+    <button id="drawer-apply" title="Ctrl+Enter (Ctrl+S applies and saves)">Apply</button>
+    <button id="drawer-delete">Delete</button>
+    <button id="drawer-cancel" title="Esc">Cancel</button>
+  </div>
+  <textarea id="drawer-src" spellcheck="false"></textarea>
+  <div id="drawer-preview"></div>
+</aside>
+<div id="menu" hidden></div>
+<div id="paperbox" class="dlg" role="dialog" aria-labelledby="paper-title" hidden>
+  <div class="fv-head"><b id="paper-title">Convert to another venue</b><span class="spacer"></span>
+    <button id="md-convert" title="Go to the choice of the venue, below">Choose the venue</button><button id="md-save" class="primary" title="Keeps them for conversions, beside the paper; its .tex files stay as they are">Save for conversions</button><button id="md-close">Close</button></div>
+  <div id="md-body"></div>
+</div>
+<div id="settings" role="dialog" aria-labelledby="settings-title" class="sheet" hidden>
+  <nav id="settings-nav" role="tablist" aria-label="Settings" aria-orientation="vertical"><b id="settings-title">Settings</b></nav>
+  <div id="settings-body">
+    <section data-page="voice" data-title="Reading aloud">
+      <div class="set"><label class="k" for="voice">Voice</label><span class="v"><span class="acts"><select id="voice"></select></span><span id="voicewhere" class="why"></span></span></div>
+      <div class="set"><label class="k" for="rate">Speed</label><span class="v rateslide"><input type="range" id="rate" min="0.5" max="2" step="0.05" value="1"><b id="rateval">1×</b></span></div>
+      <div class="set"><label class="k" for="voicephrase">Try a phrase</label><span class="v"><span class="acts"><input id="voicephrase" spellcheck="false" autocomplete="off" aria-describedby="voicesaid"><button id="voicetry">Hear it</button></span><span id="voicesaid" class="why" aria-live="polite"></span></span></div>
+      <div class="set" id="voicemacros"><span class="k">Your macros</span><span class="v"></span></div>
+      <div class="set"><span class="k">What is read</span><span class="v stack" id="voicereads"></span></div>
+      <div class="set"><span class="k">What leaves this computer</span><span class="v stack" id="voiceleaves"></span></div>
+      <div class="set"><span class="k">Read now</span><span class="v acts">
+        <button id="readhere" title="From the cursor, or from the last place clicked in the text">From the cursor</button>
+        <button id="readsection" title="From the start of the section the cursor is in">From this section</button>
+        <button id="readtop" title="From the very beginning of the paper">From the beginning</button></span></div>
+    </section>
+    <section data-page="look" data-title="Look">
+      <div class="set"><span class="k">Colours</span><span class="v"><span id="theme" data-stay></span></span></div>
+      <div class="set"><span class="k">Text size</span><span class="v textsize" role="group" aria-label="Text size of the paper">
+        <button id="textsmaller" title="Smaller text (Ctrl+Alt+-)" aria-label="Smaller text">A−</button>
+        <button id="textsize" title="Back to the usual size (Ctrl+Alt+0)" aria-label="Back to the usual text size">100%</button>
+        <button id="textbigger" title="Larger text (Ctrl+Alt+=)" aria-label="Larger text">A+</button></span></div>
+      <div class="set" id="widthrow"><label class="k" for="docwidth">Length of the lines</label><span class="v rateslide">
+        <input type="range" id="docwidth" min="30" max="100" step="0.5" value="36.5"><b id="docwidthval">about 80 characters a line</b></span></div>
+      <div class="set"><span class="k">On the page</span><span class="v stack">
+        <button id="tintbtn" class="switch" data-stay aria-pressed="true">Tint results and definitions</button>
+        <button id="cols" class="switch" data-stay title="Ctrl+Alt+W" aria-pressed="false">Two columns of text</button></span></div>
+      <div class="set"><span class="k">Colour-blind colours</span><span class="v"><button id="cbmode" class="switch" data-stay aria-pressed="false">Blue and orange, with underlines, for what changed</button></span></div>
+    </section>
+    <section data-page="writing" data-title="Writing">
+      <div class="set"><span class="k">While you type</span><span class="v stack"><button id="pairsbtn" class="switch" data-stay aria-pressed="false">Close brackets and braces</button></span></div>
+    </section>
+    <section data-page="keys" data-title="Keys" id="keysbox" hidden>
+      <div class="keys-top"><input id="keys-q" placeholder="Find an action or a key: footnote, ctrl+b" spellcheck="false" autocomplete="off" aria-label="Find an action or a key"><button id="keys-reset">Reset all</button></div>
+      <p class="why">Press Change beside an action, then the new key. It works at once, in every paper.</p>
+      <div id="keys-list"></div>
+      <p class="why">In a browser tab, Ctrl+W, Ctrl+T, Ctrl+N, Ctrl+Shift+N and Ctrl+Shift+C can belong to the browser.</p>
+    </section>
+    <section data-page="paper" data-title="This paper"></section>
+  </div>
+</div>
+<div id="filesbox" class="dlg" role="dialog" aria-labelledby="files-title" hidden>
+  <div class="fv-head"><b id="files-title">Files</b><span class="spacer"></span>
+    <button id="files-newsec" title="A new section in a file of its own under sections/, after the section at the cursor">New section</button>
+    <button id="files-new" title="A new empty .tex file, read with \input after the block at the cursor">New file…</button>
+    <button id="files-image" title="Add images: copied to figures/, each in a figure after the block at the cursor (you can also drop or paste images into the text)">Add images…</button>
+    <button id="files-split" title="Move every section into a file of its own under sections/">One file per section</button>
+    <button id="files-close">Close</button></div>
+  <div id="files-list"></div>
+  <p class="small files-foot">New files are written when you save, and Undo takes them out again. Renaming a file and moving it to the trash happen at once.</p>
+</div>
+<div id="historybox" class="dlg" role="dialog" aria-labelledby="history-title" hidden>
+  <div class="fv-head"><b id="history-title">History</b><span class="small">Every save, with the text it replaced</span><span class="spacer"></span>
+    <button id="history-delete" title="Take the chosen save off this list. The paper stays as it is" disabled>Delete this save…</button>
+    <button id="history-clear" title="Empty this list. The paper and its Git commits stay as they are">Delete all…</button>
+    <button id="history-close">Close</button></div>
+  <div class="history-cols">
+    <div id="history-list" role="listbox" aria-label="Saves"></div>
+    <div id="history-detail"></div>
+  </div>
+</div>
+<div id="figview" role="dialog" aria-labelledby="fv-title" hidden>
+  <div class="fv-head">
+    <span id="fv-title">Figure</span>
+    <span class="fv-tabs">
+      <button data-tab="image">Image</button><button data-tab="text">Text</button>
+      <button data-tab="games" id="fv-games-tab">Games</button><button data-tab="cells" id="fv-cells-tab">Cells</button><button data-tab="latex">LaTeX</button><button data-tab="changes" id="fv-changes-tab" title="What changed in this figure: since the last save, or the last commit while the diff view compares with it">Changes</button>
+    </span>
+    <span class="spacer"></span>
+    <span id="fv-status" class="small" role="status" aria-live="polite"></span>
+    <button id="fv-undo" title="Undo (Ctrl+Z)" hidden disabled>Undo</button>
+    <button id="fv-redo" title="Redo (Ctrl+Shift+Z)" hidden disabled>Redo</button>
+    <button id="fv-add-game" title="A new game, oracle or procedure after the one with the cursor" hidden>+ Game</button>
+    <button id="fv-discard" title="Close this window and drop the changes made in it" hidden>Discard</button>
+    <button id="fv-apply" title="Close; the changes are in the paper, and written when you save (Ctrl+Enter)">Done</button>
+    <button id="fv-close" title="Esc">Close</button>
+  </div>
+  <div id="fv-body" tabindex="-1"></div>
+  <div id="fv-foot" hidden><div id="gf-show"></div><div id="gf-tools"></div></div>
+</div>
+<div id="palette" hidden>
+  <div class="pal-head"><span id="pal-title"></span><span class="spacer"></span><span id="pal-tray"></span></div>
+  <input id="pal-q" spellcheck="false" autocomplete="off">
+  <div id="pal-list"></div>
+  <div id="pal-foot"></div>
+</div>
+<div id="helpbox" class="dlg" role="dialog" aria-labelledby="help-title" hidden>
+  <div class="fv-head"><b id="help-title">Help</b><span class="spacer"></span><button id="helpclose">Close</button></div>
+  <div id="help-body" tabindex="0"></div>
+</div>
+<script src="/static/latex.js"></script>
+<script src="/static/app.js"></script>
+<script src="/static/frame.js"></script>
+<script src="/static/dialogs.js"></script>
+</body>
+</html>

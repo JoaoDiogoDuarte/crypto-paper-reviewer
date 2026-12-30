@@ -1,0 +1,20 @@
+\documentclass[conference]{IEEEtran}
+\input{preamble}
+\begin{document}
+\title{The PRP/PRF Switching Lemma,\\Step by Step}
+\author{\IEEEauthorblockN{Ada Example}
+\IEEEauthorblockA{University of Examples\\ada@example.org}}
+\maketitle
+\begin{abstract}
+A block cipher is modelled as a pseudorandom permutation, but most security proofs would rather use a pseudorandom function.
+The switching lemma says what the exchange costs: an adversary making $q$ queries tells the two apart with advantage at most $q(q-1)/2^{n+1}$.
+We give the classical proof with two games that differ in one line.
+\end{abstract}
+
+\input{sections/introduction}
+\input{sections/games}
+\input{sections/bound}
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+\end{document}

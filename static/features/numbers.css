@@ -1,0 +1,26 @@
+/* Three looks of a number: confirmed by the last build (plain), waiting for a
+   build (a dotted line), and a name that is nowhere (a wavy line and a ?). */
+#doc .chip.waits:not(.thmhead):not(.math), #doc .num.waits, #doc .capnum.waits, #doc .chip.math.waits .tag {
+  text-decoration: underline dotted var(--muted) 1.5px; text-underline-offset: 3px; }
+#doc .chip.nonum.undef { color: var(--popout); text-decoration: underline wavy var(--popout) 1px; text-underline-offset: 3px; }
+:root[data-cb] #doc .chip.nonum.undef { color: var(--cb-del); text-decoration-color: var(--cb-del); }
+#doc .chip.nonum.undef::after { content: '?'; font-weight: bold; }
+::highlight(num-waits) { text-decoration: underline dotted 1.5px; text-underline-offset: 3px; }
+/* while a build runs, the line of those it will confirm breathes */
+@media (prefers-reduced-motion: no-preference) {
+  .building #doc :is(.chip.waits:not(.thmhead):not(.math), .num.waits, .capnum.waits) { animation: num-wait 1.6s ease-in-out infinite alternate; }
+}
+@media (prefers-reduced-motion: reduce) { .building #doc :is(.chip.waits, .num.waits, .capnum.waits) { text-decoration-style: dashed !important; } }
+@keyframes num-wait { from { text-decoration-color: var(--muted); } to { text-decoration-color: transparent; } }
+#drawer .near { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; font: 13px/1.5 var(--font-ui); color: var(--fg); margin-top: 6px; }
+/* the status line: nothing is shorter than this */
+#sub #build.old { flex: none; }
+#sub #pages { flex: none; }
+/* (the pages of a PDF that is older than what is not even saved: the rest has the room) */
+#sub:has(#dirty:not(:empty)):has(#build:is([data-state="old"], [data-state="running"])) #pages { display: none; }
+@media (max-width: 1000px) {
+  body.pdf-old #words { display: none; }
+  /* the pages say that the PDF is there; the words give way to news */
+  #sub:has(#pages:not(:empty)) #build[data-state="ok"] { display: none; }
+  #sub:has(#pages:not(:empty)):has(#dirty:not(:empty), #build[data-state="running"]) #words { display: none; }
+}

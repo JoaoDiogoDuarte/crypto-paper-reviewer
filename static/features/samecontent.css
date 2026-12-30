@@ -1,0 +1,5 @@
+#md-body .differs { margin: 6px 0 10px; padding-left: 1.2em; max-height: 16em; overflow: auto; }
+#md-body .differs li { margin: 6px 0; overflow-wrap: anywhere; }
+#md-body .differs .was { display: block; color: var(--muted); font-size: .9em; }
+#md-body .differs code { white-space: pre-wrap; }
+#md-body .convert > div:last-child > :last-child { scroll-margin-bottom: 36px; }

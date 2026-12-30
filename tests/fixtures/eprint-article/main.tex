@@ -1,0 +1,53 @@
+% A preprint as cryptographers write them for ePrint: article, own margins,
+% theorems that share one counter, cleveref, natbib, colours with options.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage[final]{microtype}
+\usepackage{booktabs}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,citecolor=OliveGreen]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\theoremstyle{remark}
+\newtheorem{claim}[theorem]{Claim}
+\crefname{assumption}{Assumption}{Assumptions}
+\newcommand{\Adv}{\mathbf{Adv}}
+
+\title{Tight Reductions for $q$-Type Assumptions}
+\author{Ada Lovelace \\ University of Porto, Portugal \\ ada@example.org
+  \and Bob van der Berg \\ INESC TEC, Portugal
+  \and Carla Ünal \\ University of Porto, Portugal \\ carla@example.org}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove $\Adv \le q \cdot 2^{-n}$ and more.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+As \citet{shor} shows, and others confirm~\citep[see][p.~3]{regev}, the bound of \cref{thm:main} holds.
+\input{sections/body}
+
+\section*{Acknowledgments}
+We thank Dora Secret, funded by grant 42.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\appendix
+\section{Omitted Proofs}\label{app:proofs}
+The proof of \cref{lem:one} is here.
+\end{document}

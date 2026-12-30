@@ -1,0 +1,28 @@
+/* Sending to co-authors (send.js). */
+.send-card > b:first-child { display: block; font-size: 14px; }
+.send-card p { margin: 6px 0 0; color: var(--faded); }
+.send-row { display: flex; align-items: flex-start; gap: 9px; margin-top: 10px; }
+.send-row input { flex: none; width: 15px; height: 15px; margin: 2px 0 0; accent-color: var(--ink); }
+.send-what { min-width: 0; overflow-wrap: anywhere; }
+#panel .send-at { display: inline; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 600; text-align: left; height: auto; min-height: 0; border-radius: 3px; cursor: pointer; }
+#panel .send-at:hover { text-decoration: underline; text-underline-offset: 2px; }
+.send-name { color: var(--faded); font-size: 12px; }
+.send-name.send-only { color: var(--ink); font-size: inherit; }
+.send-more { margin: 10px 0 0 24px; }
+.send-commit { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 10px; margin-top: 5px; color: var(--faded); overflow-wrap: anywhere; }
+.send-commit .when { font-size: 12px; }
+.send-rest { margin-top: 10px; color: var(--faded); }
+.send-rest summary { cursor: pointer; }
+.send-label { display: block; margin-top: 14px; color: var(--faded); font-size: 12px; }
+.send-card textarea, .send-card > input { margin-top: 4px; }
+.send-card > input { width: 100%; font: 13px/1.45 var(--font-ui); color: var(--ink); background: var(--ground); border: 0; border-radius: var(--r-s); padding: 7px 10px; }
+.send-card .send-clash { color: var(--ink); }
+.send-detail { margin: 8px 0 0; padding: 7px 10px; max-height: 9em; overflow: auto; font: 12px/1.45 var(--font-mono, monospace); white-space: pre-wrap; overflow-wrap: anywhere; background: var(--ground); border-radius: var(--r-s); }
+.send-foot { margin-top: 14px; }
+.send-file { margin: 14px 0 4px; }
+.send-foot > .quiet:first-child { margin-left: -6px; }
+.send-card > .send-more + .co-row, .send-card > b + .co-row { margin-top: 12px; }
+.send-pictures { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.send-pictures figure { flex: 1 1 120px; min-width: 0; margin: 0; }
+.send-pictures img { display: block; max-width: 100%; max-height: 180px; background: #fff; border-radius: var(--r-s); }
+.send-pictures figcaption { color: var(--faded); font-size: 12px; margin-top: 3px; }

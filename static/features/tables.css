@@ -1,0 +1,73 @@
+/* Tables on the page (tables.js): a cell looks the same while one writes in it. */
+.figpage.cells { position: relative; }
+.figpage .tabular-preview { overflow-x: auto; }
+.figpage .tabular-render td { min-width: 2.2em; height: 1.5em; cursor: text; outline: none; }
+.tabular-render td:empty::before { content: "\200b"; }
+.seg .tabular-preview td { cursor: text; }
+#doc .figpage .tabular-render td:focus { background-color: color-mix(in srgb, var(--salient) 12%, transparent); outline: none; box-shadow: inset 0 -2px 0 var(--salient); border-radius: 0; }
+.tablebar { box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 4px; height: 28px; margin: 4px 0; font: 13px var(--font-ui); }
+.tablebar button { box-sizing: border-box; height: 26px; min-width: 26px; padding: 0 8px; border: 1px solid transparent; border-radius: 7px; background: var(--fill, color-mix(in srgb, var(--fg) 8%, transparent)); color: var(--fg); font: 13px var(--font-ui); cursor: pointer; }
+.tablebar button:focus-visible { outline: 2px solid var(--salient); outline-offset: 1px; }
+.tablebar button:disabled { opacity: .4; cursor: default; pointer-events: none; }
+.tablebar button { flex: none; white-space: nowrap; }
+.tablebar button.on { background: var(--fg); color: var(--bg); }
+.tablebar .gap { margin-left: 6px; }
+.tablebar .tb-icon { display: inline-flex; align-items: center; justify-content: center; padding: 0 4px; }
+.tablebar svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.tablebar .tb-tip { flex: 0 1 auto; min-width: 0; margin-left: 6px; overflow: hidden; color: var(--muted); font-size: 12px; white-space: nowrap; }
+.figpage.cells { container-type: inline-size; }
+@container (max-width: 660px) { .tablebar .tb-tip { display: none; } }
+@container (max-width: 520px) { .tablebar { gap: 2px; } .tablebar button { min-width: 23px; padding: 0 4px; font-size: 12px; } .tablebar .tb-icon { padding: 0 2px; } .tablebar .gap { margin-left: 3px; } }
+#doc .figpage .tabular-render td.edited { box-shadow: none; }
+#doc .figpage .tabular-render td.edited:focus { box-shadow: inset 0 -2px 0 var(--salient); }
+#doc .figpage .tabular-render td.edited::before, #doc .figpage .tabular-render td.edited::after { display: none; }
+.tabular-preview + .stale-note { display: none; }
+
+/* merged cells and lines, the same while one writes and after */
+.tabular-render.full { width: 100%; }
+.tabular-render td.tall { vertical-align: middle; }
+.tabular-render td.wraps { overflow-wrap: anywhere; min-width: 6em; }
+.tabular-render td.line-left { border-left: 1px solid var(--fg); }
+.tabular-render td.line-right { border-right: 1px solid var(--fg); }
+.tabular-render td.shaded, .tabular-render tr.shaded td { background-color: color-mix(in srgb, var(--fg) 10%, transparent); }
+.tabular-render td.part-above, .tabular-render td.part-below { --pl: 0px; --pr: 0px; background-image: linear-gradient(var(--fg), var(--fg)); background-repeat: no-repeat; background-size: calc(100% - var(--pl) - var(--pr)) 1px; background-position: var(--pl) 0; }
+.tabular-render td.part-below { background-position: var(--pl) 100%; }
+.tabular-render td.part-above.part-below { background-image: linear-gradient(var(--fg), var(--fg)), linear-gradient(var(--fg), var(--fg)); background-position: var(--pl) 0, var(--pl) 100%; }
+.tabular-render td.part-l { --pl: 6px; }
+.tabular-render td.part-r { --pr: 6px; }
+
+/* the cells selected, the handles, the + between them */
+.figpage.cells .tabular-preview { position: relative; margin: 0; padding: 13px 22px 20px; }
+.figpage #fv-body.has-sel td.insel, #doc .figpage #fv-body.has-sel td.insel:focus { background-color: color-mix(in srgb, var(--salient) 20%, transparent); }
+.figpage #fv-body.has-sel td { caret-color: transparent; }
+.figpage #fv-body.dragging { user-select: none; cursor: cell; }
+.figpage .grip { position: absolute; box-sizing: border-box; min-width: 0; min-height: 0; padding: 0; border: 0; background: none; cursor: grab; }
+.figpage .grip.col { height: 10px; }
+.figpage .grip.row { width: 10px; }
+.figpage .grip::before { content: ""; position: absolute; border-radius: 3px; background: color-mix(in srgb, var(--fg) 14%, transparent); }
+.figpage .grip.col::before { inset: 3px 0; }
+.figpage .grip.row::before { inset: 0 3px; }
+#doc .figpage .grip, #doc .figpage .grip:hover { background: none; box-shadow: none; }
+.figpage .grip:hover::before { background: color-mix(in srgb, var(--fg) 45%, transparent); }
+.figpage .grip.on::before { background: var(--salient); }
+#doc .figpage .tb-plus, #doc .figpage .tb-plus:hover { position: absolute; z-index: 2; box-sizing: border-box; min-width: 0; min-height: 0; width: 18px; height: 18px; margin: -9px 0 0 -9px; padding: 0; border: 0; border-radius: 50%; background: var(--salient); color: var(--bg); font: 600 14px/18px var(--font-ui); text-align: center; cursor: pointer; }
+.figpage .tb-drop { position: absolute; z-index: 1; background: var(--salient); pointer-events: none; }
+.figpage .tb-drop.col { width: 3px; }
+.figpage .tb-drop.row { height: 3px; }
+.tb-note { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 10px; color: var(--dirty); font: 13px/26px var(--font-ui); }
+.tb-note[hidden] { display: none; }
+.tb-note button { height: 26px; padding: 0 10px; border: 0; border-radius: 7px; background: color-mix(in srgb, var(--fg) 8%, transparent); color: var(--fg); font: 13px var(--font-ui); cursor: pointer; }
+.tb-ruler { position: absolute; left: 0; top: 0; visibility: hidden; white-space: nowrap; font: 10px/1.2 KaTeX_Main, serif; pointer-events: none; }
+.tb-ruler .katex { font-size: 1em; }
+.tb-ruler .chip { margin: 0; padding: 0; border: 0; }
+
+/* the size of a new table */
+.tb-size { padding: 8px 6px 4px; }
+#typelist.tablesize { min-width: 0; }
+#typelist.tablesize .tl-foot { margin: 0; padding: 0; border: 0; }
+.tb-squares { display: grid; grid-template-columns: repeat(8, 17px); gap: 3px; width: max-content; cursor: pointer; }
+.tb-sq { box-sizing: border-box; height: 17px; border: 1px solid var(--edge); border-radius: 3px; }
+.tb-sq.on { border-color: var(--salient); background: color-mix(in srgb, var(--salient) 35%, transparent); }
+.tb-size-text { margin-top: 7px; color: var(--muted); font: 12px var(--font-ui); }
+#typelist.tablemenu .tl-row.tl-part { border-top: 1px solid var(--line); border-radius: 0 0 6px 6px; }
+#typelist.tablemenu { min-width: 19em; }

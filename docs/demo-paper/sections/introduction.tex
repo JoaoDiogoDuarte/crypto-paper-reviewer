@@ -1,0 +1,14 @@
+\section{Introduction}\label{sec:intro}
+
+A block cipher under a random key should look like a random permutation, a notion that goes back to Luby and Rackoff~\cite{LubRac88}.
+Proofs for modes of operation are simpler when it looks like a random function instead, because the outputs are then independent.
+The switching lemma lets a proof move from one to the other, and \cref{thm:switch} states its cost.
+
+The bound is due to Impagliazzo and Rudich~\cite{ImpRud89}.
+Bellare and Rogaway~\cite{BelRog06} prove it with games, and we follow their approach.
+\Cref{sec:games} defines the two games, and \cref{sec:bound} bounds the difference between them:
+\begin{itemize}
+  \item the games agree until a flag $\Bad$ is set, see \cref{lem:until};
+  \item the flag is set with probability at most $q(q-1)/2^{n+1}$, see \eqref{eq:union};
+  \item \cref{tab:values} gives the bound for common block lengths.
+\end{itemize}

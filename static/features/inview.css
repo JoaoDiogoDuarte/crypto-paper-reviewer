@@ -1,0 +1,37 @@
+/* The card of a reference or a symbol, and the statement held in view (inview.js) */
+.cv { position: fixed; z-index: 47; box-sizing: border-box; width: max-content; max-width: min(500px, calc(100vw - 16px)); padding: 10px 14px; background: var(--card); color: var(--ink); border-radius: var(--r-m); box-shadow: var(--float); font: 13px/1.45 var(--font-ui); }
+.cv[hidden], .held[hidden] { display: none; }
+.cv-part + .cv-part { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--hair); }
+.cv-body { max-height: 6em; overflow: hidden; font: 16px/1.5 var(--font-text); overflow-wrap: break-word; }
+.cv.several .cv-body { max-height: 3em; }
+.cv-body.it { font-style: italic; }
+.cv-body.cut { -webkit-mask-image: linear-gradient(#000 calc(100% - 1.4em), transparent); mask-image: linear-gradient(#000 calc(100% - 1.4em), transparent); }
+.cv-head { font-weight: bold; font-style: normal; color: var(--ink); }
+.cv-head.k-res { color: var(--result); } .cv-head.k-def { color: var(--definition); }
+.cv-title { display: inline; font-style: normal; }
+.cv-cite { font-size: 14px; }
+.cv-eq { overflow: hidden; }
+.cv .katex-display, .held .katex-display { margin: .25em 0; }
+.cv-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin-top: 4px; color: var(--faded); font-size: 12px; }
+.cv-key { margin-left: auto; white-space: nowrap; }
+.cv button.cv-link, .held button.cv-link { display: inline; padding: 0; margin: 0; border: 0; background: none; color: var(--salient); font: inherit; min-height: 0; cursor: pointer; text-align: left; box-shadow: none; }
+.cv button.cv-link:hover, .held button.cv-link:hover { text-decoration: underline; }
+.cv button.cv-link:focus-visible, .held button:focus-visible { outline: 2px solid var(--salient); outline-offset: 2px; border-radius: 3px; }
+.cv-def { display: flex; align-items: baseline; gap: 10px; }
+.cv-sym { flex: none; font-size: 16px; }
+.cv-code { flex: none; font: 13px var(--font-code); }
+.cv-none .cv-sym { font-size: 14px; }
+.cv-quote { flex: 1; min-width: 0; max-height: 2.9em; overflow: hidden; }
+.cv-quote .katex-display, .cv-quote .katex-display > .katex { display: inline; margin: 0; }
+.cv-def.one .cv-quote { max-height: 1.5em; }
+.cv-def.one .cv-link { flex: none; font-size: 12px; }
+.cv-quote.cut { -webkit-mask-image: linear-gradient(90deg, #000 80%, transparent); mask-image: linear-gradient(90deg, #000 80%, transparent); }
+.cv-pick { margin-bottom: 6px; }
+.held { position: fixed; z-index: 24; box-sizing: border-box; padding: 8px 18px 12px; border-radius: var(--r-m); background: linear-gradient(var(--result-tint), var(--result-tint)), var(--ground); box-shadow: var(--float); }
+.held.k-def { background: linear-gradient(var(--definition-tint), var(--definition-tint)), var(--ground); }
+.held-top { display: flex; align-items: baseline; gap: 14px; margin-bottom: 2px; color: var(--faded); font: 12px/1.5 var(--font-ui); }
+.held-gap { flex: 1; }
+.held .cv-body { font-size: inherit; }
+.held.full .cv-body { max-height: 42vh; overflow-y: auto; }
+::highlight(card-symbol) { background-color: color-mix(in srgb, var(--salient) 24%, transparent); }
+@media print { .cv, .held { display: none; } }

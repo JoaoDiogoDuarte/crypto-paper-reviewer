@@ -1,0 +1,48 @@
+/* Rename (rename.js): the list of the places, at the right. */
+.rn-line { display: flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--edge); border-radius: var(--r-s); background: var(--card); font: 14px/1.6 var(--font-code); }
+.rn-line:focus-within { border-color: var(--salient); box-shadow: 0 0 0 1px var(--salient); }
+#panel #panel-rename .rn-line input { border: 0; padding: 3px 0; background: none; border-radius: 0; color: var(--ink); font: inherit; min-width: 0; outline: 0; box-shadow: none; }
+#panel #panel-rename .rn-line .rn-from { flex: none; max-width: 48%; }
+#panel #panel-rename .rn-line .rn-to { flex: 1; }
+.rn-arrow { color: var(--faded); }
+.rn-top { display: grid; gap: 8px; margin-bottom: 10px; }
+.rn-says { font: 13px/1.45 var(--font-ui); color: var(--faded); overflow-wrap: anywhere; }
+.rn-says[data-state="stop"] { color: var(--critical); }
+.rn-says[data-state="warn"] { color: var(--popout); }
+.rn-look { color: var(--faded); font-size: 13px; }
+.rn-look .katex { color: var(--ink); }
+.rn-pick .katex { font-size: 1.05em; }
+.rn-code { font-family: var(--font-code); font-size: 12px; }
+.rn-list { display: grid; gap: 8px; }
+.rn-card { background: var(--card); border: 1px solid var(--hair); border-radius: var(--r-m, 10px); overflow: hidden; }
+.rn-group { display: flex; align-items: center; gap: 12px; padding: 8px 12px; cursor: pointer; font: 14px/1.4 var(--font-ui); }
+.rn-group:hover, .rn-place:hover { background: var(--ground-2); }
+.rn-group:focus-visible, .rn-place:focus-visible { outline: 2px solid var(--salient); outline-offset: -2px; border-radius: var(--r-s); }
+.rn-switch { flex: none; width: 30px; height: 18px; border-radius: 9px; background: radial-gradient(circle 7px at 9px 9px, var(--ground) 96%, transparent), var(--edge); }
+[aria-checked="true"] > .rn-switch { background: radial-gradient(circle 7px at 21px 9px, var(--ground) 96%, transparent), var(--ink); }
+[aria-checked="mixed"] > .rn-switch { background: radial-gradient(circle 7px at 15px 9px, var(--ground) 96%, transparent), var(--faded); }
+.rn-name { flex: 1; min-width: 0; }
+.rn-note { display: block; font-size: 12px; color: var(--faded); overflow-wrap: anywhere; }
+.rn-count { color: var(--faded); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rn-open { flex: none; width: 7px; height: 7px; border: solid var(--faded); border-width: 0 1.5px 1.5px 0; transform: rotate(-45deg); margin-right: 2px; }
+[aria-expanded="true"] > .rn-open { transform: translateY(-2px) rotate(45deg); }
+.rn-places { border-top: 1px solid var(--hair); padding: 4px 0; }
+.rn-place { display: grid; grid-template-columns: 14px minmax(0, 8.8em) minmax(0, 1fr); align-items: center; gap: 9px; padding: 3px 12px; min-height: 26px; cursor: pointer; font: 12.5px/1.4 var(--font-ui); }
+.rn-box { width: 14px; height: 14px; border: 1.5px solid var(--edge); border-radius: 3px; }
+[aria-checked="true"] > .rn-box { border-color: var(--ink); background: var(--ink) linear-gradient(45deg, transparent 0 0); -webkit-mask: none; position: relative; }
+[aria-checked="true"] > .rn-box::after { content: ""; position: absolute; left: 3.2px; top: 0.4px; width: 3px; height: 6.5px; border: solid var(--ground); border-width: 0 1.8px 1.8px 0; transform: rotate(45deg); }
+.rn-where { color: var(--faded); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rn-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rn-text .katex { font-size: 1.05em; }
+.rn-text.cut { text-overflow: clip; -webkit-mask-image: linear-gradient(90deg, transparent, #000 14px); }
+.rn-text mark { background: color-mix(in srgb, var(--salient) 18%, transparent); color: inherit; }
+[aria-checked="false"] > .rn-text, [aria-checked="false"] > .rn-name { color: var(--faded); }
+[aria-disabled="true"] { cursor: default; }
+[aria-disabled="true"] > .rn-switch, [aria-disabled="true"] > .rn-box { opacity: .4; }
+.rn-more { display: block; color: var(--salient); }
+.rn-foot { color: var(--faded); font: 12.5px/1.4 var(--font-ui); }
+#panel-rename .panel-foot { display: flex; align-items: center; gap: 12px; }
+::highlight(rename-place) { background-color: color-mix(in srgb, var(--salient) 20%, transparent); }
+::highlight(rename-now) { background-color: color-mix(in srgb, var(--salient) 38%, transparent); }
+::highlight(rename-line) { background-color: color-mix(in srgb, var(--salient) 26%, transparent); }
+#panel-rename .primary kbd { color: inherit; opacity: .8; border-color: currentColor; background: none; }

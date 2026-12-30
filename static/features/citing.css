@@ -1,0 +1,10 @@
+/* The list of citing.js, at the cursor (the list itself: typing.css). */
+#typelist.cites { width: min(36em, calc(100vw - 16px)); max-width: none; }
+#typelist.cites .tl-label { font-weight: 500; }
+#typelist.cites .tl-rows:empty + .tl-foot { margin-top: 0; border-top: 0; }
+#typelist .cite-say { padding: 2px 4px 4px; }
+#typelist .cite-say.bad { color: var(--bad, #b3261e); }
+#typelist .cite-web { display: flex; justify-content: space-between; gap: 1em; width: 100%; padding: 4px; border: 0; background: none; color: var(--accent); font: inherit; text-align: left; cursor: pointer; }
+#typelist .cite-keys { display: flex; flex-wrap: wrap; gap: 2px 1.1em; padding: 4px; }
+#typelist .cite-key { white-space: nowrap; }
+#typelist kbd { padding: 0 .35em; border: 1px solid var(--line); border-radius: 4px; background: none; color: inherit; font: 11px/1.5 Inter, system-ui, sans-serif; }

@@ -1,0 +1,78 @@
+% Springer Nature, as in the sn-article template: the abstract is a command,
+% two corresponding authors, back matter and the appendices environment.
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{amsthm}
+\usepackage[title]{appendix}
+\usepackage{xcolor}
+\usepackage{booktabs}
+
+\theoremstyle{thmstyleone}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{thmstyletwo}
+\newtheorem{example}{Example}
+\theoremstyle{thmstylethree}
+\newtheorem{definition}{Definition}
+\raggedbottom
+
+\begin{document}
+
+\title[Short Title]{A Longer Title for the Journal}
+
+\author*[1,2]{\fnm{First} \sur{Author}}\email{first@example.org}
+\author[2,3]{\fnm{Second} \spfx{van} \sur{Author}}\email{second@example.org}
+\equalcont{These authors contributed equally to this work.}
+\author[1]{\fnm{Third} \sur{Author}}
+
+\affil*[1]{\orgdiv{Department of Maths}, \orgname{University One}, \orgaddress{\street{Street 1}, \city{Porto}, \postcode{4000}, \country{Portugal}}}
+\affil[2]{\orgname{Institute Two}, \orgaddress{\city{Bochum}, \country{Germany}}}
+\affil[3]{\orgname{Company Three}}
+
+\abstract{\textbf{Purpose:} we test $x \in \mathbb{Z}_q$.
+
+A second paragraph.}
+
+\keywords{first, second word}
+\pacs[MSC Classification]{94A60}
+
+\maketitle
+
+\section{Introduction}\label{sec1}
+A citation~\citep{bib1} and \citet{bib2}, with Theorem~\ref{thm1} in Table~\ref{tab1}.
+
+\begin{theorem}[Main]\label{thm1}
+It holds.
+\end{theorem}
+\begin{proof}
+By Definition~\ref{def1}.
+\end{proof}
+\begin{definition}\label{def1}
+A thing.
+\end{definition}
+
+\begin{table}[h]
+\caption{Numbers}\label{tab1}
+\begin{tabular}{@{}ll@{}}
+\toprule
+A & B\\
+\midrule
+1 & 2\\
+\botrule
+\end{tabular}
+\end{table}
+
+\backmatter
+
+\bmhead{Acknowledgements}
+We thank Dora Secret.
+
+\begin{appendices}
+\section{More}\label{secA1}
+An appendix, after Section~\ref{sec1}.
+\end{appendices}
+
+\bibliography{refs}
+
+\end{document}

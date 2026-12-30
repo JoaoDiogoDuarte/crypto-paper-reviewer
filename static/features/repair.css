@@ -1,0 +1,16 @@
+#repairbox { position: fixed; z-index: 70; left: 50%; top: 12vh; transform: translateX(-50%); width: min(46em, 94vw); max-height: 76vh; display: flex; flex-direction: column;
+  gap: .6em; padding: 1em 1.2em; background: var(--card); color: var(--ink); border: 0; border-radius: var(--r-l); box-shadow: var(--float); font-size: 14px; }
+#repairbox[hidden] { display: none; }
+#repairbox p { margin: 0; }
+#repairbox .repair-diffs { overflow: auto; min-height: 3em; }
+#repairbox .repair-file { font-size: 12px; opacity: .75; margin: .3em 0; }
+#repairbox pre.hist-diff { margin: 0 0 .6em; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12.5px; }
+#panel-repair p { margin: .4em 0; overflow-wrap: anywhere; }
+#panel-repair .repair-state { font-weight: 600; }
+#panel-repair .repair-state.error { color: color-mix(in srgb, #e03b2f 72%, var(--fg)); }
+#panel-repair .repair-acts { display: flex; flex-wrap: wrap; gap: .4em; margin: .4em 0; }
+#panel-repair .repair-acts button { text-align: left; max-width: 100%; overflow-wrap: anywhere; white-space: normal; height: auto; }
+#panel-repair .repair-change { border-left: 3px solid var(--line, #8886); padding: .1em 0 .1em .7em; margin: .6em 0; }
+#panel-repair .repair-likely { color: var(--accent); font-weight: 600; font-size: 12px; }
+#panel-repair .repair-tex { opacity: .8; font-family: monospace; }
+#panel-repair del { background: #e5534b33; } #panel-repair ins { background: #2da44e33; text-decoration: none; }

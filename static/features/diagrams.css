@@ -1,0 +1,80 @@
+/* the tabs Protocol and Drawing of the figure window (diagrams.js) */
+.dg { container-type: inline-size; display: flex; flex-direction: column; gap: .6em; min-height: 100%; font-size: 14px; }
+.dg-bar { display: flex; flex-wrap: wrap; gap: .35em; align-items: center; }
+.dg-bar button, .dg-bar select { font-size: 13px; padding: .25em .6em; white-space: nowrap; }
+.dg-bar .dg-which { max-width: 14em; }
+.dg-label { display: inline-flex; align-items: center; gap: .4em; flex: 1 1 12em; font-size: 13px; }
+.dg-label input { flex: 1; min-width: 6em; max-width: 24em; font: 13px ui-monospace, monospace; padding: .25em .4em; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 5px; }
+.dg-label input:disabled { opacity: .5; }
+.dg-hint { margin: 0; min-height: 1.4em; }
+.dg-hint.bad { color: var(--bad, #d33); }
+.dg-both { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1em; align-items: start; }
+.dg-drawing { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); flex: 1; }
+.dg-picture { position: sticky; top: 0; min-width: 0; }
+.dg-state { min-height: 1.5em; color: var(--muted); }
+#fv-body .dg-picture img { max-width: 100%; height: auto; padding: 6px; border-radius: 4px; }
+#fv-body .dg img.stale { opacity: .45; }
+
+/* the lines of a protocol: a column for each party, one for the arrows between */
+.dg-grid { display: grid; border: 1px solid var(--line); border-radius: 6px; overflow-x: auto; }
+.dg-cell { min-width: 0; min-height: 2em; padding: .3em .6em; cursor: text; display: flex; align-items: center; outline: none; overflow-wrap: anywhere; }
+.dg-cell .dg-show { min-width: 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+.dg-cell:hover, .dg-div:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.dg-cell.dg-on, .dg-div.dg-on { background: color-mix(in srgb, var(--accent) 14%, transparent); box-shadow: inset 0 0 0 2px var(--accent); border-radius: 4px; }
+.dg-cell.head { font-weight: 600; }
+.dg-cell.ruled { border-bottom: 1px solid var(--fg); }
+.dg-cell.spacer { min-height: 1em; }
+.dg-cell.dg-bad, .dg-div.dg-bad { background: color-mix(in srgb, var(--bad, #d33) 18%, transparent); }
+.dg-msg { flex-direction: column; align-items: stretch; justify-content: center; text-align: center; }
+.dg-msg .dg-show { min-height: 1.3em; }
+.dg-msg .dg-bottom:empty { min-height: .4em; }
+.dg-arrow { position: relative; height: 1px; margin: 3px 2px; background: var(--fg); flex: none; }
+.dg-arrow::before, .dg-arrow::after { position: absolute; top: -4px; border: 4.5px solid transparent; display: none; content: ''; }
+.dg-arrow::before { left: -1px; border-right: 8px solid var(--fg); border-left: 0; }
+.dg-arrow::after { right: -1px; border-left: 8px solid var(--fg); border-right: 0; }
+.dg-msg.left .dg-arrow::before, .dg-msg.both .dg-arrow::before, .dg-msg.right .dg-arrow::after, .dg-msg.both .dg-arrow::after { display: block; }
+.dg-div { grid-column: 1 / -1; min-height: 1.2em; display: flex; align-items: center; gap: .6em; padding: .2em .6em; cursor: text; outline: none; }
+.dg-div::before, .dg-div::after { content: ''; flex: 1; border-top: 1px solid var(--fg); }
+.dg-div.dashed::before, .dg-div.dashed::after { border-top-style: dotted; border-top-width: 2px; }
+.dg-ta { flex: 1; width: 100%; min-width: 0; box-sizing: border-box; resize: none; overflow: hidden; font: 13px/1.45 ui-monospace, monospace; padding: .15em .3em;
+  color: var(--fg); background: var(--bg); border: 1px solid var(--accent); border-radius: 4px; outline: none; }
+.dg [hidden] { display: none !important; }
+
+/* a TikZ picture beside its source */
+.dg-stage { min-width: 0; position: sticky; top: 0; }
+.dg-canvas { position: relative; overflow: auto; max-height: 68vh; min-height: 42vh; background: #fff; border: 1px solid var(--line); border-radius: 6px; outline: none; }
+.dg-canvas:focus-visible { box-shadow: 0 0 0 2px var(--accent); }
+#fv-body .dg-canvas img { display: block; margin: 28px; max-width: none; user-select: none; }
+.dg-lines { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.dg-lines .edge { stroke: var(--accent); stroke-dasharray: 4 3; }
+.dg-lines .guide { stroke: var(--dirty); stroke-width: 1; }
+#figview .dg-node, #figview .dg-edge { position: absolute; margin: 0; padding: 0; min-width: 0; min-height: 0; background: transparent; border: 1px solid transparent; border-radius: 4px; box-shadow: none; outline: none; }
+#figview .dg-node { cursor: move; touch-action: none; }
+#figview .dg-node.stuck { cursor: pointer; }
+#figview .dg-node:hover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+#figview .dg-node.on { border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+#figview .dg-edge { width: 14px; height: 14px; transform: translate(-50%, -50%); border-radius: 50%; cursor: pointer; }
+#figview .dg-canvas:hover .dg-edge { border-color: color-mix(in srgb, var(--accent) 50%, transparent); background: #ffffffb0; }
+#figview .dg-edge:hover, #figview .dg-edge.on { border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 25%, #fff); }
+.dg-canvas.joining .dg-node { cursor: crosshair; }
+.dg-source { min-width: 0; display: flex; flex-direction: column; gap: .5em; height: 100%; }
+.dg-code { display: flex; flex: 1; min-height: 45vh; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.dg-nums { flex: none; overflow: hidden; padding: .5em .4em .5em .3em; text-align: right; color: var(--muted); font: 13px/20px ui-monospace, monospace; user-select: none; min-width: 2em; }
+.dg-nums .bad { background: var(--bad, #d33); color: var(--bg); border-radius: 3px; }
+.dg-nums .on { color: var(--accent); font-weight: 700; }
+#fv-body textarea.dg-src { flex: 1; min-width: 0; border: 0; outline: none; resize: none; padding: .5em; font: 13px/20px ui-monospace, monospace; color: var(--fg); background: transparent; white-space: pre; tab-size: 2; }
+.dg-code:focus-within { border-color: var(--accent); }
+.dg-errors { display: flex; flex-direction: column; gap: .25em; }
+#figview .dg-error { text-align: left; white-space: normal; height: auto; padding: .35em .6em; font-size: 13px; color: var(--fg); background: color-mix(in srgb, var(--bad, #d33) 14%, var(--bg)); border: 1px solid color-mix(in srgb, var(--bad, #d33) 45%, transparent); border-radius: 5px; }
+#figview .dg-error:disabled { opacity: 1; }
+.dg-page { max-width: 100%; background: #fff; }
+/* in the text, until the page has its own picture: looks as that one will */
+.chip.snippet:has(> .dg-page) { font: inherit; background: var(--bg); padding: 0; }
+.chip.snippet > .dg-page { mix-blend-mode: multiply; }
+.chip.snippet.snippet-center:has(> .dg-page) { display: block; text-align: center; margin: .4em 0; }
+:root[data-theme="dark"] .chip.snippet > .dg-page { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .chip.snippet > .dg-page { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; } }
+@container (max-width: 640px) { .dg-both, .dg-drawing { grid-template-columns: minmax(0, 1fr); } .dg-picture, .dg-stage { position: static; } .dg-code { min-height: 16em; } .dg-canvas { min-height: 30vh; max-height: 45vh; } .dg-hint { min-height: 2.9em; } }
+@media (prefers-reduced-motion: no-preference) { .dg-cell, .dg-div { transition: background .1s; } }
+/* six tabs do not fit in a narrow window: they take two rows */
+@media (max-width: 520px) { #figview .fv-tabs { flex-wrap: wrap; } }

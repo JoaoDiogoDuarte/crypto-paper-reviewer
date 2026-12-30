@@ -1,0 +1,14 @@
+#trustbox { position: fixed; z-index: 33; top: calc(var(--chrome-height, 90px) + 10px); left: 50%; transform: translateX(-50%); width: min(40em, 94vw);
+  max-height: calc(100vh - var(--chrome-height, 90px) - 30px); overflow: auto; padding: .9em 1.1em; background: var(--bg); color: var(--fg, inherit);
+  border: 1px solid var(--line, #8884); border-radius: 8px; box-shadow: 0 6px 28px #0004; font: 14px/1.45 var(--font-ui); }
+#trustbox[hidden] { display: none; }
+#trustbox h2 { margin: 0 2em .4em 0; font: 600 1.05em/1.4 var(--font-ui); font-variant: normal; text-align: left; text-transform: none; letter-spacing: normal; }
+#trustbox p { margin: .4em 0; }
+#trustbox .trust-close { position: absolute; top: .6em; right: .7em; }
+#trustbox details { margin: .3em 0; }
+#trustbox summary { cursor: pointer; }
+#trustbox pre { max-height: 16em; overflow: auto; margin: .3em 0; padding: .5em .7em; font-size: 12px; background: color-mix(in srgb, var(--muted) 12%, transparent); border-radius: 5px; white-space: pre-wrap; overflow-wrap: anywhere; }
+#trustbox .trust-acts { display: flex; flex-wrap: wrap; gap: .5em; justify-content: flex-end; margin-top: .7em; }
+#build[role="button"] { cursor: pointer; }
+#build[role="button"]:hover { text-decoration: underline; }
+@media print { #trustbox { display: none; } }

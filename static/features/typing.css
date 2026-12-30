@@ -1,0 +1,22 @@
+/* Writing by typing (typing.js): the list at the caret, and a hole left to fill. */
+#typelist { position: fixed; z-index: 43; min-width: 17em; max-width: min(30em, calc(100vw - 16px)); padding: 5px;
+  background: var(--card, var(--bg)); color: var(--fg); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 26px rgba(0,0,0,.18);
+  font: 13.5px/1.4 Inter, system-ui, sans-serif; }
+#typelist .tl-rows { max-height: 19em; overflow: auto; }
+#typelist .tl-row { display: flex; gap: 1.2em; align-items: baseline; justify-content: space-between; padding: 4px 9px; border-radius: 6px; cursor: pointer; }
+#typelist .tl-row.active { background: color-mix(in srgb, var(--accent) 16%, transparent); box-shadow: inset 2px 0 0 var(--accent); }
+#typelist .tl-text { min-width: 0; }
+#typelist .tl-label { display: block; overflow-wrap: anywhere; }
+#typelist .tl-sub { display: block; color: var(--muted); font-size: 12px; }
+#typelist .tl-hint { flex: none; color: var(--muted); font: 12px/1.4 "Fira Mono", ui-monospace, "DejaVu Sans Mono", monospace; }
+#typelist .tl-foot { margin: 4px 4px 0; padding: 6px 5px 2px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+::highlight(typed-mark) { color: var(--accent); }
+
+.hole { font: 500 .82em/1.4 Inter, system-ui, sans-serif; font-style: normal; color: var(--hole, #b3205a); }
+.hole::before { content: "TODO"; padding: .1em .45em; border-radius: 4px; background: color-mix(in srgb, var(--hole, #b3205a) 14%, transparent); font-weight: 600; }
+:root[data-theme="dark"] { --hole: #ff8fb8; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --hole: #ff8fb8; } }
+@media print { .hole { display: none; } }
+/* a heading with no title yet */
+.heading .htitle:empty::before, .heading .htitle:has(> br:only-child)::before { content: "Title"; color: var(--muted); opacity: .6; font-weight: 400; position: absolute; pointer-events: none; }
+.heading .htitle:empty, .heading .htitle:has(> br:only-child) { display: inline-block; min-width: 3em; min-height: 1.2em; }

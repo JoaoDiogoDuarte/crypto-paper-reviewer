@@ -1,0 +1,26 @@
+/* A clash settled in the page (settle.js). */
+::highlight(clash-now) { background-color: color-mix(in srgb, #d6336c 22%, transparent); }
+.settle-side { margin-top: 10px; }
+.settle-who { color: var(--faded); font-size: 12px; }
+.settle-text { margin-top: 2px; font: 15px/1.5 var(--font-text); overflow-wrap: anywhere; }
+.settle-text .chip { pointer-events: none; }
+.settle-side .d-ins, .settle-text .d-ins { text-decoration: none; border-radius: 2px; background: color-mix(in srgb, #d6336c 20%, transparent); }
+.settle-text .katex .d-ins { border-bottom: 0; }
+.settle-text .katex .d-del { display: none; }
+.settle-text .katex-display { margin: 4px 0; overflow-x: auto; overflow-y: hidden; }
+.settle-tex { margin: 0; font: 12px/1.5 var(--font-mono, monospace); white-space: pre-wrap; overflow-wrap: anywhere; }
+.settle-line { max-height: 1.6em; overflow: hidden; color: var(--faded); font: 14px/1.6 var(--font-text); }
+.settle-line .chip { pointer-events: none; }
+.settle-look { margin: 8px 0; padding: 8px 10px; background: var(--ground); border-radius: var(--r-s); }
+.settle-bad { margin: 6px 0; color: var(--danger, #b3261e); }
+.settle-bad:empty { display: none; }
+.settle-rest { margin-top: 12px; align-items: center; }
+#panel-coauthors .settle-card:not(.co-open) { cursor: pointer; }
+.hist-item .why { grid-column: 2; color: var(--faded); font-size: 12px; }
+@media print { ::highlight(clash-now) { background-color: transparent; } }
+.settle-line .katex-display, .settle-line .chip.display { display: inline; margin: 0; }
+#panel .co-views:has([data-view="settle"]:not([hidden])) { gap: 2px 10px; }
+.settle-cells { width: 100%; border-collapse: collapse; }
+.settle-cells th, .settle-cells td { padding: 4px 8px 4px 0; text-align: left; vertical-align: top; font-weight: normal; border-bottom: 1px solid var(--line); }
+.settle-cells tr:first-child th { color: var(--faded); font: 12px/1.5 var(--font-ui); }
+.settle-text + .settle-tex, .settle-side .settle-tex { margin-top: 4px; }

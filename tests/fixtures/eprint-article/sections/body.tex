@@ -1,0 +1,37 @@
+\section{Results}\label{sec:results}
+\begin{definition}[Game]\label{def:game}
+A game is a function.
+\end{definition}
+\begin{assumption}\label{asm:dl}
+Discrete logarithms are \textcolor{NavyBlue}{hard}.
+\end{assumption}
+\begin{theorem}\label{thm:main}
+Under \cref{asm:dl}, the bound is tight.
+\end{theorem}
+\begin{lemma}\label{lem:one}
+The bound of \cref{def:game} is
+\begin{align}\label{eq:bound}
+  \Adv(\mathcal{A}) &\le \frac{q}{2^{n}}.
+\end{align}
+\end{lemma}
+\begin{proof}
+See \cref{app:proofs} and \cref{claim:a,eq:bound}.
+\begin{claim}\label{claim:a}
+It holds.
+\end{claim}
+\end{proof}
+\begin{conjecture}\label{conj:x}
+The converse of \cref{claim:a} holds.
+\end{conjecture}
+\Cref{conj:x,tab:costs} and \cref{sec:results} end the section.
+\begin{table}
+\centering
+\caption{Costs}\label{tab:costs}
+\begin{tabular}{lr}
+\toprule
+\rowcolor{gray!20} Scheme & Bytes \\
+\midrule
+Ours & 32 \\
+\bottomrule
+\end{tabular}
+\end{table}

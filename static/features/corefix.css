@@ -1,0 +1,3 @@
+/* a match in a piece of the page that is drawn as one: a game, a table, a title */
+#doc .find-hit:not(.chip.snippet) { outline: 2px solid var(--find); outline-offset: 2px; }
+#doc .find-cur:not(.chip.snippet) { outline: 3px solid var(--findcur); }

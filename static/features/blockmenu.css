@@ -1,0 +1,12 @@
+/* The menu of a block (blockmenu.js): Alt+Enter. */
+#typelist .tl-head { padding: 4px 9px 5px; color: var(--faded); font-size: 13px; }
+#typelist.blockmenu { min-width: 19em; max-width: min(21em, calc(100vw - 16px)); }
+#typelist.blockmenu .tl-rows { max-height: min(27em, calc(100vh - 12em)); }
+#typelist.blockmenu .tl-row { align-items: center; }
+#typelist.blockmenu .tl-hint:not(:empty) { padding: 0 6px; border: 1px solid var(--hair); border-radius: 4px; font-size: 11.5px; }
+#typelist .tl-row.tl-rule { margin-top: 9px; position: relative; }
+#typelist .tl-row.tl-rule::before { content: ""; position: absolute; left: 0; right: 0; top: -5px; border-top: 1px solid var(--hair); }
+#typelist .tl-danger .tl-label { color: var(--critical); }
+#doc .seg.bm-on { outline: 2px solid var(--salient); outline-offset: 5px; border-radius: 6px; }
+#doc .seg.bm-on:has(> .tint:not([hidden])) { outline: 0; }
+#doc .seg.bm-on > .tint { outline: 2px solid var(--salient); outline-offset: 1px; }

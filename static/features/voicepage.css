@@ -1,0 +1,12 @@
+/* Settings, Reading aloud: the macros of the paper and the words for them */
+#voicephrase { flex: 1 1 auto; min-width: 0; max-width: 420px; }
+#voicemacros .v { flex-direction: column; align-items: stretch; gap: 2px; }
+.saymacro { display: grid; grid-template-columns: minmax(0, 11em) minmax(0, 1fr) auto; column-gap: 12px; align-items: baseline; }
+.saymacro code { font-size: 12.5px; overflow-wrap: anywhere; }
+.saymacro .saywords::before { content: "“"; } .saymacro .saywords::after { content: "”"; }
+.saymacro > .why { grid-column: 2 / -1; }
+.saymacro.open { row-gap: 6px; padding: 6px 0 10px; }
+.saymacro.open > * { grid-column: 1 / -1; min-width: 0; }
+.saymacro.open .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+#voicemacros .saymore { align-self: flex-start; }
+@media (max-width: 620px) { .saymacro { grid-template-columns: minmax(0, 1fr) auto; } .saymacro code { grid-column: 1 / -1; } .saymacro > .why { grid-column: 1 / -1; } }

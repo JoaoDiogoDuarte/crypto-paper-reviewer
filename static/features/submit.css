@@ -1,0 +1,44 @@
+#panel-submit { font: 13px/1.45 var(--font-ui); }
+#panel-submit p { margin: .4em 0; }
+#panel-submit select, #panel-submit input[type=text], #panel-submit textarea { width: 100%; box-sizing: border-box; min-width: 0; }
+#panel-submit textarea { font: 12px/1.45 monospace; height: 22em; resize: vertical; white-space: pre; background: var(--bg); color: inherit; border: 1px solid var(--line); }
+#panel-submit label.sub-field { display: block; margin: .5em 0; color: var(--muted); }
+#panel-submit label.sub-tick { display: flex; gap: .4em; align-items: baseline; margin: .25em 0; }
+.sub-rules { margin: .5em 0; }
+.sub-rules ul { margin: .3em 0; padding-left: 1.2em; }
+.sub-rules li { margin: .15em 0; }
+.sub-unsure { color: var(--dirty); }
+.sub-row { display: flex; flex-wrap: wrap; gap: .35em; align-items: center; margin: .4em 0; }
+.sub-head { justify-content: space-between; margin: .6em 4px .2em; }
+.sub-status { font-weight: 600; font-variant-numeric: tabular-nums; }
+.sub-warn { margin: .5em 4px; padding: .5em .7em; border-radius: var(--r-s); background: var(--ground-2); }
+#panel-submit h3 { margin: 1.2em 4px 0; } #panel-submit h3 + .small { margin: .1em 4px .3em; }
+#panel-submit .sub-group { margin: .9em 4px .1em; font: 500 12px var(--font-ui); color: var(--faded); }
+/* a card: the sign, the words, and one button at the right */
+#panel-submit .sub-card { display: flex; align-items: flex-start; gap: 9px; margin: 8px 4px; }
+.sub-icon { flex: none; width: 16px; height: 19px; display: grid; place-items: center; color: var(--faded); }
+.sub-icon svg { width: 15px; height: 15px; }
+.sub-icon.sub-bad { color: var(--critical); } .sub-icon.sub-ok { color: var(--ok); }
+.sub-main { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.sub-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px; color: var(--faded); font-size: 12px; }
+.sub-foot { gap: 0 10px; }
+#panel .sub-foot button { min-height: 22px; padding: 0; font-size: 12px; text-align: left; }
+#panel-submit .sub-zip { flex-wrap: wrap; } .sub-zip > .sub-main { flex-basis: calc(100% - 26px); } .sub-zip > .sub-do { margin-left: 25px; } .sub-more { flex-basis: 100%; padding-left: 25px; } .sub-more details { margin-top: 5px; } .sub-more summary { cursor: pointer; font-size: 12px; color: var(--faded); }
+#panel-submit a { color: var(--salient); }
+.sub-side { flex: none; display: flex; flex-direction: column; align-items: flex-end; }
+.sub-side .sub-x { opacity: 0; transition: opacity .12s; min-height: 22px; padding-block: 0; font-size: 12px; }
+.sub-find:is(:hover, :focus, :focus-within) .sub-x { opacity: 1; }
+#panel-submit .sub-do { flex: none; }
+/* Enter on the card is its button, so the button is dark there */
+#panel-submit .sub-find:focus .sub-do, #panel-submit .sub-do:focus-visible { background: var(--ink); color: var(--ground); }
+#panel-submit .sub-card.current { box-shadow: 0 0 0 1.5px var(--ink); }
+.sub-item { display: flex; align-items: flex-start; gap: 8px; padding: 6px 4px 6px 10px; border-radius: var(--r-s); }
+.sub-item.current { background: linear-gradient(var(--salient), var(--salient)) 3px 50% / 2px calc(100% - 12px) no-repeat, var(--picked); }
+.sub-item:not(.current):hover { background: var(--ground-2); }
+.sub-what { margin-top: 6px; color: var(--faded); } .sub-what summary { cursor: pointer; font-size: 12px; } .sub-what label { color: var(--ink); }
+.sub-files { margin: .3em 0; padding: 0; list-style: none; max-height: 14em; overflow: auto; }
+.sub-files li { display: flex; justify-content: space-between; gap: 1em; overflow-wrap: anywhere; }
+.sub-files span:last-child { color: var(--muted); white-space: nowrap; }
+.sub-path { overflow-wrap: anywhere; }
+#panel-submit .sub-card.current:focus-visible { box-shadow: none; }
+#panel-submit input[type=text] { font: 13px/1.45 var(--font-ui); color: var(--ink); background: var(--ground); border: 1px solid var(--edge); border-radius: var(--r-s); padding: 6px 10px; margin-top: 4px; }

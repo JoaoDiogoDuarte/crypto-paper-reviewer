@@ -1,0 +1,53 @@
+/* The next games (nextgame.js): what changes, the buttons under the games, the hops. */
+:root { --hop: color-mix(in srgb, #7c5cff 17%, transparent); }
+.hopcard, .hopcard:focus, .hopcard:focus-visible { outline: none !important; }
+#doc .gline.hop, .hopcard .gline.hop, .figpage .gline.hop.editing { background: var(--hop); }
+.gline.gwas { color: var(--muted); cursor: default; }
+.gline.gwas .gtext, .gline.gwas .gkw { opacity: .8; background: linear-gradient(currentColor, currentColor) 0 55% / 100% 1px no-repeat; }
+
+/* side by side: as wide as the text, a little wider from three on */
+.figpage:not(.one) .games-grid.games-cells, .game-preview.gp-grid { display: grid; gap: 10px; justify-content: stretch; overflow: visible; }
+.figpage .gcell { padding: 0; border: 0; min-height: 0; border-radius: 10px; display: flex; flex-direction: column; gap: 10px; }
+.figpage .gcell.empty { display: none; }
+.figpage.one .games-grid.games-cells, .game-preview:not(.gp-grid):has(.game + .game) { flex-direction: column; align-items: center; }
+.figpage.one .gcell { min-width: min(17em, 100%); }
+.figpage:not(.one) .gcell, .figpage:not(.one) .game, .game-preview.gp-grid > *, .game-preview.gp-grid .game { min-width: 0; }
+.gp-cell { gap: 10px; }
+.figpage.three, .game-preview.three { margin-inline: calc(-1 * var(--wider)); }
+/* less in a narrow window, which has the left column close by, and none beside a panel */
+#doc { --wider: 34px; }
+@media (max-width: 1100px) { #doc { --wider: 14px; } }
+body:has(#panel:not([hidden])) #doc { --wider: 0px; }
+body:not(.two) #doc .seg.figure:has(> div > .three) > .tools { right: calc(100% + var(--wider)); grid-template-columns: auto; }
+#doc .seg.figure > div:first-child:has(> .three) { overflow: visible; content-visibility: visible; contain: none; }
+#doc .seg.figfocus:has(> div > .three) { outline: none; }
+#doc .seg.figfocus:has(> div > .three)::after { content: ""; position: absolute; inset: -5px calc(-6px - var(--wider)); width: auto; height: auto; background: none; opacity: 1; border: 2px solid var(--salient); border-radius: 12px; pointer-events: none; }
+
+.figpage .nextbar { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 6px 0 8px; }
+.nextbar button { display: inline-flex; align-items: center; gap: .35em; min-height: 28px; padding: 2px 8px; border: 1px solid transparent; border-radius: 8px; background: var(--fill, color-mix(in srgb, var(--fg) 8%, transparent)); color: var(--fg); font: 13px var(--font-ui); cursor: pointer; }
+.nextbar button[hidden] { display: none; }
+.nextbar button.main { background: var(--fg); color: var(--bg); font-weight: 600; }
+.nextbar kbd, .hop-keys kbd { padding: 0 5px; border: 1px solid color-mix(in srgb, currentColor 35%, transparent); border-radius: 4px; background: none; color: inherit; font: 11px/16px var(--font-ui); box-shadow: none; }
+.nextbar button.main * { color: inherit; }
+
+.hopback { position: fixed; inset: 0; z-index: 90; display: flex; justify-content: center; align-items: flex-start; padding: 68px 16px 16px; background: rgb(0 0 0 / .22); }
+.hopcard { box-sizing: border-box; width: min(900px, 100%); max-height: 100%; overflow: auto; padding: 14px 18px; border: 1px solid var(--hair); border-radius: 14px; background: var(--card); color: var(--fg); font: 13px var(--font-ui); box-shadow: 0 12px 40px rgb(0 0 0 / .25); outline: none; }
+.hop-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; font-size: 14px; }
+.hop-keys { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12.5px; }
+.hop-keys kbd:not(:first-child) { margin-left: 6px; }
+.hop-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 10px 0; }
+.hop-chip { padding: 3px 11px; border: 0; border-radius: 14px; background: color-mix(in srgb, var(--fg) 8%, transparent); color: var(--fg); font: 13px var(--font-ui); cursor: pointer; }
+.hop-chip.on { background: var(--fg); color: var(--bg); }
+.hop-count { margin-left: auto; color: var(--muted); }
+.hop-panes { display: grid; }
+.hop-pane { grid-area: 1 / 1; visibility: hidden; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; align-items: start; }
+.hop-pane.on { visibility: visible; }
+.hopcard .game { box-sizing: border-box; margin: 0; padding: 9px 12px 8px; background: none; border: 1px solid var(--hair); border-radius: 10px; box-shadow: none; }
+.hopcard .game-title { margin: 0 0 4px; padding: 0; border: 0; color: var(--result); font: 600 16px/1.5 var(--font-text); }
+.hopcard .gline { min-height: 26px; line-height: 26px; margin: 0 -6px; padding: 0 6px; border-radius: 6px; align-items: center; }
+.hopcard .gline .gno { width: 1.6em; }
+.hopcard .gline.at { box-shadow: inset 0 0 0 1.5px var(--salient); }
+.hop-foot { margin: 12px 0 0; color: var(--muted); font-size: 12.5px; text-align: right; }
+/* a line that runs out of its column in the PDF */
+.figpage .gline.toowide { box-shadow: inset -3px 0 0 var(--dirty) !important; }
+.nextbar .nb-wide { display: inline-flex; align-items: center; color: var(--dirty); font: 13px var(--font-ui); }

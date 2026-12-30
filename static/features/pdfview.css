@@ -1,0 +1,23 @@
+/* The PDF beside the text (pdfview.js) */
+#pdfside { position: fixed; right: 0; top: var(--chrome-height, 52px); bottom: 0; z-index: 25; width: var(--right-w); display: flex; flex-direction: column; background: var(--desk); font: 13px/1.4 var(--font-ui); }
+#pdfside[hidden], body.sourcemode #pdfside { display: none; }
+#pdfside .pdf-head { display: flex; align-items: center; gap: 10px; flex: none; min-height: 40px; padding: 0 12px 0 16px; white-space: nowrap; }
+#pdfside .pdf-head strong { font-weight: 600; }
+#pdfside .pdf-no { font-variant-numeric: tabular-nums; }
+#pdfside .pdf-state { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; text-align: right; color: var(--faded); }
+#pdfside .pdf-state.failed { color: var(--critical); }
+#pdfside .pdf-act { flex: none; min-height: 26px; padding: 2px 8px; font-size: 12px; }
+#pdfside .pdf-act[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--edge); background: var(--card); color: var(--ink); }
+#pdfside .pdf-pages { position: relative; flex: 1; min-height: 0; overflow: hidden auto; scrollbar-gutter: stable; padding: 0 16px 24px; scrollbar-width: thin; overflow-anchor: none; outline: none; }
+#pdfside .pdf-pages[hidden] { display: none; }
+#pdfside .pdf-pages:focus-visible { box-shadow: inset 0 0 0 2px var(--salient); }
+/* the paper stays white in the dark theme: it is the page as it prints */
+#pdfside .pdf-page { position: relative; overflow: hidden; margin: 0 0 16px; background: #fff; box-shadow: var(--shadow); cursor: pointer; }
+#pdfside .pdf-page img { position: absolute; max-width: none; height: auto; display: block; opacity: 0; pointer-events: none; }
+#pdfside .pdf-page.drawn img { opacity: 1; }
+#pdfside .pdf-mark, #pdfside .pdf-over { position: absolute; border-radius: 3px; pointer-events: none; mix-blend-mode: multiply; }
+#pdfside .pdf-mark { background: #e7e1f8; }
+#pdfside .pdf-over { background: #f1efe9; }
+#pdfside .pdf-none { margin: 80px 24px; text-align: center; }
+::highlight(pdf-here) { background-color: light-dark(#e7e1f8, #3b3557); }
+@media print { #pdfside { display: none; } }

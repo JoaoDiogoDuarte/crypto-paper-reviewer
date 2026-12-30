@@ -1,0 +1,39 @@
+/* A formula written in its place (formula.js): the drawer's parts, moved. */
+#drawer.inplace { position: absolute; right: auto; bottom: auto; z-index: 21; padding: 0; margin: 0; border: 0; border-radius: 0;
+  background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+#drawer.inplace .drawer-head { display: none; }
+#drawer:not(.inplace) .fx-foot { display: none; }
+#drawer.inplace #drawer-src { display: block; resize: none; overflow: hidden; margin: 0; font: 14px/1.5 "Fira Mono", ui-monospace, "DejaVu Sans Mono", monospace;
+  background: var(--card, var(--bg)); color: var(--fg); }
+#drawer.inplace #drawer-preview { background: var(--card, var(--bg)); }
+#drawer.inplace.wrong #drawer-preview { opacity: .45; }
+#drawer.inplace.wrong .fx-note { color: var(--critical, #b3205a); }
+
+/* in the line: as high as the line, how it looks in a card under it */
+#drawer.inplace.inline #drawer-src { height: 100%; min-height: 0; padding: 0 7px; font-size: 13.5px; line-height: normal; white-space: pre; border: 1.5px solid var(--accent); border-radius: 5px; outline: none; }
+#drawer.inplace.inline #drawer-preview { position: absolute; top: calc(100% + 4px); width: max-content; max-width: min(620px, 90vw); min-height: 0; padding: 3px 10px; overflow: auto hidden;
+  border: 1px solid var(--line); border-radius: 7px; box-shadow: 0 6px 18px rgba(0,0,0,.16); }
+#drawer.inplace.inline .fx-foot { position: absolute; top: calc(100% + 4px); white-space: nowrap; display: flex; align-items: center; gap: 10px; width: max-content; max-width: min(620px, 90vw); padding: 2px 4px 2px 10px; border-radius: 7px; background: var(--card, var(--bg)); border: 1px solid var(--line); font-size: 12px; }
+#drawer.inplace.inline .fx-foot .fx-keys { display: none; }
+#drawer.inplace.inline #drawer-preview[hidden] { display: none; }
+.chip.math.writing:not(.display) { display: inline-block; width: var(--fx-w, 34px); height: 1.45em; vertical-align: -.35em; overflow: hidden; background: none; }
+
+/* a displayed equation: a box in the column, the text under it makes room */
+#drawer.inplace:not(.inline) { display: flex; flex-direction: column; gap: 6px; padding: 8px 14px 8px; background: var(--card, var(--bg)); border: 2px solid var(--accent); border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.14); }
+#drawer.inplace:not(.inline)[hidden] { display: none; }
+#drawer.inplace:not(.inline) #drawer-preview { order: 1; padding: 2px 0; overflow: auto hidden; }
+#drawer.inplace:not(.inline) #drawer-preview .chip.math.display { background: none; margin: 0; padding: 0; }
+#drawer.inplace:not(.inline) #drawer-src { order: 2; height: auto; min-height: 0; padding: 6px 9px; border: 0; border-radius: 7px; background: var(--math); outline: none; white-space: pre-wrap; }
+#drawer.inplace:not(.inline) .fx-foot { order: 3; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1em; color: var(--muted); font-size: 12px; }
+.fx-note:empty { display: none; }
+.fx-tools { display: flex; gap: 2px; }
+#drawer .fx-tools button { padding: 1px 7px; font-size: 12px; border: 0; background: none; box-shadow: none; }
+#drawer .fx-tools button:hover { background: var(--math); }
+.fx-keys { display: flex; flex-wrap: wrap; gap: .3em 1em; }
+.fx-keys kbd { padding: 0 .35em; border: 1px solid var(--line); border-radius: 4px; font: 11px "Fira Mono", ui-monospace, monospace; }
+.chip.math.display.writing { height: var(--fx-h, 8em); overflow: hidden; box-sizing: border-box; background: none; }
+.chip.math.writing > * { visibility: hidden; }
+/* the line break of the file after a displayed formula is no space on the next line (and the caret shows there) */
+#doc .chip.math.display + .chip.nl:not(.envmark) { display: none; }
+/* a command KaTeX does not know: its own dark red cannot be read on the dark theme */
+#drawer.inplace #drawer-preview .katex [style*="#cc0000"], #drawer.inplace #drawer-preview .katex [style*="204, 0, 0"] { color: var(--critical, #b3205a) !important; }

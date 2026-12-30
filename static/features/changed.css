@@ -1,0 +1,26 @@
+/* What a suggestion changes: its words before and after, and marks in the paper (changed.js) */
+.chg { margin-top: 8px; line-height: 1.5; overflow-wrap: anywhere; user-select: text; }
+.chg-one + .chg-one { margin-top: 7px; padding-top: 7px; border-top: 1px solid var(--hair); }
+.chg-row { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 6px; }
+.chg-row + .chg-row { margin-top: 3px; }
+.chg-k { color: var(--faded); font-weight: 500; font-size: 12px; line-height: 1.65; }
+.chg-v { min-width: 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; padding-block: 1px 2px; }
+.chg-near { color: var(--faded); }
+.chg :is(.d-ins, .d-del) { border-radius: 2px; }
+.chg .chip { pointer-events: none; }
+.chg .chip.display { margin: 4px 0; }
+.chg-raw .chg-v { white-space: pre-wrap; font: 12px/1.5 var(--font-code); }
+.chg-cut { max-height: 15em; overflow: hidden; -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
+.chg-says { margin: 7px 0 0; color: var(--faded); font-size: 12px; line-height: 1.45; }
+
+/* a line under the words and a frame, not only a colour */
+::highlight(rv-now) { background-color: color-mix(in srgb, var(--popout) 22%, transparent); text-decoration: underline solid 2px var(--popout); text-underline-offset: 3px; }
+::highlight(rv-ai) { background-color: color-mix(in srgb, var(--ai) 20%, transparent); text-decoration: underline solid 2px var(--ai); text-underline-offset: 3px; }
+.rv-marks { --m: var(--popout); position: absolute; left: 0; top: 0; z-index: 1; width: 0; height: 0; pointer-events: none; user-select: none; }
+.rv-marks[data-kind=ai] { --m: var(--ai); }
+.rv-marks[data-kind=co] { --m: var(--co); }
+.rv-box { position: absolute; box-sizing: content-box; margin: -3px; padding: 1px; border: 2px solid var(--m); border-radius: 4px; background: color-mix(in srgb, var(--m) 12%, transparent); }
+.rv-box.rv-whole { margin: -5px; padding: 3px; background: none; }
+.rv-in { position: absolute; margin-left: -1px; border-left: 2px solid var(--m); }
+.rv-in::after { content: ''; position: absolute; left: -6px; bottom: -6px; border: 5px solid transparent; border-bottom-color: var(--m); border-top: 0; }
+@media print { .rv-marks { display: none; } ::highlight(rv-now), ::highlight(rv-ai) { background-color: transparent; text-decoration: none; } }
